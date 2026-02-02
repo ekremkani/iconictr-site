@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iconic | Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+    <style>
+        /* Admin Panel Özel Stilleri */
+        .admin-header {
+            background: linear-gradient(135deg, #0a0a0f 0%, #14141f 100%);
+            color: white;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #00b4d8;
+        }
+        
+        .admin-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .admin-logo img {
+            height: 40px;
+        }
+        
+        .admin-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .admin-logo-text span {
+            color: #00b4d8;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-username {
+            font-weight: 600;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-stat-card {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid #2d2d44;
+        }
+        
+        .admin-stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #00b4d8;
+        }
+        
+        .admin-stat-card i {
+            font-size: 2.5rem;
+            color: #00b4d8;
+            margin-bottom: 1rem;
+        }
+        
+        .admin-stat-card h3 {
+            font-size: 2rem;
+            margin: 0.5rem 0;
+            color: #ffffff;
+        }
+        
+        .admin-stat-card p {
+            color: #b0b0c0;
+            margin: 0;
+        }
+        
+        .admin-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-section {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid #2d2d44;
+        }
+        
+        .admin-section h3 {
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #00b4d8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .admin-action-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .admin-action-item {
+            margin-bottom: 1rem;
+        }
+        
+        .admin-action-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .admin-action-link:hover {
+            background: #00b4d8;
+            color: white;
+            transform: translateX(5px);
+            border-color: #00b4d8;
+        }
+        
+        .admin-action-link i {
+            font-size: 1.2rem;
+        }
+        
+        .admin-quick-actions {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 3rem;
+            border: 1px solid #2d2d44;
+        }
+        
+        .admin-quick-actions h3 {
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+        }
+        
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .quick-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(0, 180, 216, 0.1);
+            border: 2px solid rgba(0, 180, 216, 0.3);
+            border-radius: 8px;
+            color: #00b4d8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .quick-action-btn:hover {
+            background: #00b4d8;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .quick-action-btn i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-system-info {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid #2d2d44;
+        }
+        
+        .system-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .system-info-item {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .system-info-label {
+            font-weight: 600;
+            color: #b0b0c0;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .system-info-value {
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+        
+        .logout-btn {
+            background: #e63946;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .btn-add {
+            background: #00b4d8;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-add:hover {
+            background: #9d4edd;
+            transform: translateY(-2px);
+        }
+        
+        .btn-edit {
+            background: rgba(0, 180, 216, 0.1);
+            color: #00b4d8;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-edit:hover {
+            background: rgba(0, 180, 216, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .btn-delete {
+            background: rgba(230, 57, 70, 0.1);
+            color: #e63946;
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-delete:hover {
+            background: rgba(230, 57, 70, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .admin-table th {
+            background: rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #2d2d44;
+        }
+        
+        .admin-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #2d2d44;
+            color: #b0b0c0;
+        }
+        
+        .admin-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .status-pending {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid #00b4d8;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #b0b0c0;
+            cursor: pointer;
+            line-height: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: #e63946;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #2d2d44;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #00b4d8;
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-stats,
+            .admin-sections,
+            .quick-actions-grid,
+            .system-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-navbar {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .admin-user {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin giriş kontrolü -->
+    <script>
+        // Sayfa yüklenmeden önce kontrol
+        if (!localStorage.getItem('adminToken')) {
+            window.location.href = 'admin-login.html';
+        }
+    </script>
+    
+    <!-- ADMIN HEADER -->
+    <header class="admin-header">
+        <div class="container">
+            <nav class="admin-navbar">
+                <a href="index.html" class="admin-logo">
+                    <img src="images/logos/iconic-logo.png" alt="Iconic Logo">
+                    <div class="admin-logo-text">Iconic<span>Admin</span></div>
+                </a>
+                
+                <div class="admin-user">
+                    <div class="admin-username">
+                        <i class="fas fa-user-shield"></i> Admin Paneli
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ADMIN CONTENT -->
+    <main class="container">
+        <!-- İstatistikler -->
+        <section class="admin-stats">
+            <div class="admin-stat-card">
+                <i class="fas fa-users"></i>
+                <h3 id="statTotalGroups">0</h3>
+                <p>Toplam Grup</p>
+            </div>
+            <div class="admin-stat-card">
+                <i class="fas fa-music"></i>
+                <h3 id="statTotalConcerts">0</h3>
+                <p>Toplam Konser</p>
+            </div>
+            <div class="admin-stat-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3 id="statUpcomingConcerts">0</h3>
+                <p>Yaklaşan Konser</p>
+            </div>
+            <div class="admin-stat-card">
+                <i class="fas fa-chart-line"></i>
+                <h3 id="statActiveEvents">0</h3>
+                <p>Aktif Etkinlik</p>
+            </div>
+        </section>
+
+        <!-- Hızlı Erişim Bölümleri -->
+        <section class="admin-sections">
+            <!-- Grup Yönetimi -->
+            <div class="admin-section">
+                <h3><i class="fas fa-users"></i> Grup Yönetimi</h3>
+                <ul class="admin-action-list">
+                    <li class="admin-action-item">
+                        <a href="#addGroupModal" class="admin-action-link" onclick="showAddGroupModal()">
+                            <span>Yeni Grup Ekle</span>
+                            <i class="fas fa-plus-circle"></i>
+                        </a>
+                    </li>
+                    <li class="admin-action-item">
+                        <a href="#" class="admin-action-link" onclick="loadGroupsList()">
+                            <span>Tüm Grupları Listele</span>
+                            <i class="fas fa-list"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Konser Yönetimi -->
+            <div class="admin-section">
+                <h3><i class="fas fa-calendar-alt"></i> Konser Yönetimi</h3>
+                <ul class="admin-action-list">
+                    <li class="admin-action-item">
+                        <a href="#addConcertModal" class="admin-action-link" onclick="showAddConcertModal()">
+                            <span>Yeni Konser Ekle</span>
+                            <i class="fas fa-plus-circle"></i>
+                        </a>
+                    </li>
+                    <li class="admin-action-item">
+                        <a href="#" class="admin-action-link" onclick="loadConcertsList()">
+                            <span>Tüm Konserleri Listele</span>
+                            <i class="fas fa-list"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Sistem Yönetimi -->
+            <div class="admin-section">
+                <h3><i class="fas fa-cog"></i> Sistem Yönetimi</h3>
+                <ul class="admin-action-list">
+                    <li class="admin-action-item">
+                        <a href="#" class="admin-action-link" onclick="exportData()">
+                            <span>Veri Yedekle</span>
+                            <i class="fas fa-database"></i>
+                        </a>
+                    </li>
+                    <li class="admin-action-item">
+                        <a href="#" class="admin-action-link" onclick="refreshAll()">
+                            <span>Sayfayı Yenile</span>
+                            <i class="fas fa-sync-alt"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Hızlı İşlemler -->
+        <section class="admin-quick-actions">
+            <h3><i class="fas fa-bolt"></i> Hızlı İşlemler</h3>
+            <div class="quick-actions-grid">
+                <a href="#" class="quick-action-btn" onclick="showAddGroupModal()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Hızlı Grup Ekle</span>
+                </a>
+                <a href="#" class="quick-action-btn" onclick="showAddConcertModal()">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Hızlı Konser Ekle</span>
+                </a>
+                <a href="#" class="quick-action-btn" onclick="exportData()">
+                    <i class="fas fa-file-export"></i>
+                    <span>Veri Dışa Aktar</span>
+                </a>
+                <a href="#" class="quick-action-btn" onclick="refreshAll()">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Sayfayı Yenile</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Grup Listesi -->
+        <section class="admin-section" id="groupsSection" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3><i class="fas fa-users"></i> Grup Listesi</h3>
+                <button class="btn-add" onclick="showAddGroupModal()">
+                    <i class="fas fa-plus"></i> Yeni Grup
+                </button>
+            </div>
+            <div id="groupsTableContainer"></div>
+        </section>
+
+        <!-- Konser Listesi -->
+        <section class="admin-section" id="concertsSection" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3><i class="fas fa-calendar-alt"></i> Konser Listesi</h3>
+                <button class="btn-add" onclick="showAddConcertModal()">
+                    <i class="fas fa-plus"></i> Yeni Konser
+                </button>
+            </div>
+            <div id="concertsTableContainer"></div>
+        </section>
+
+        <!-- Sistem Bilgisi -->
+        <section class="admin-system-info">
+            <h3><i class="fas fa-info-circle"></i> Sistem Bilgisi</h3>
+            <div class="system-info-grid">
+                <div class="system-info-item">
+                    <div class="system-info-label">Son Giriş</div>
+                    <div class="system-info-value" id="lastLogin">-</div>
+                </div>
+                <div class="system-info-item">
+                    <div class="system-info-label">Tarayıcı</div>
+                    <div class="system-info-value" id="browserInfo">-</div>
+                </div>
+                <div class="system-info-item">
+                    <div class="system-info-label">Ekran Çözünürlüğü</div>
+                    <div class="system-info-value" id="screenResolution">-</div>
+                </div>
+                <div class="system-info-item">
+                    <div class="system-info-label">IP Adresi</div>
+                    <div class="system-info-value" id="ipAddress">-</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODALLER -->
+    <!-- Grup Ekleme Modalı -->
+    <div class="modal" id="addGroupModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('addGroupModal')">&times;</button>
+            <h3 style="color: #00b4d8; margin-bottom: 1.5rem;">Yeni Grup Ekle</h3>
+            <form id="addGroupForm">
+                <div class="form-group">
+                    <label class="form-label">Grup Adı</label>
+                    <input type="text" class="form-control" id="groupName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Grup Türü</label>
+                    <select class="form-control" id="groupType" required>
+                        <option value="">Seçiniz</option>
+                        <option value="Death Metal">Death Metal</option>
+                        <option value="Black Metal">Black Metal</option>
+                        <option value="Thrash Metal">Thrash Metal</option>
+                        <option value="Heavy Metal">Heavy Metal</option>
+                        <option value="Progressive Metal">Progressive Metal</option>
+                        <option value="Metalcore">Metalcore</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Kuruluş Yılı</label>
+                    <input type="number" class="form-control" id="groupYear" min="1900" max="2024" value="2020">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ülke</label>
+                    <input type="text" class="form-control" id="groupCountry" value="Türkiye">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Açıklama</label>
+                    <textarea class="form-control" id="groupDescription" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-save"></i> Kaydet
+                    </button>
+                    <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal('addGroupModal')">
+                        <i class="fas fa-times"></i> İptal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Konser Ekleme Modalı -->
+    <div class="modal" id="addConcertModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('addConcertModal')">&times;</button>
+            <h3 style="color: #00b4d8; margin-bottom: 1.5rem;">Yeni Konser Ekle</h3>
+            <form id="addConcertForm">
+                <div class="form-group">
+                    <label class="form-label">Grup</label>
+                    <select class="form-control" id="concertGroup" required>
+                        <option value="">Seçiniz</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Konser Adı</label>
+                    <input type="text" class="form-control" id="concertTitle" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tarih ve Saat</label>
+                    <input type="datetime-local" class="form-control" id="concertDate" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mekan</label>
+                    <input type="text" class="form-control" id="concertVenue" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Şehir</label>
+                    <input type="text" class="form-control" id="concertCity" required value="Ankara">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Durum</label>
+                    <select class="form-control" id="concertStatus" required>
+                        <option value="confirmed">Onaylandı</option>
+                        <option value="pending">Beklemede</option>
+                        <option value="cancelled">İptal Edildi</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-save"></i> Kaydet
+                    </button>
+                    <button type="button" class="btn btn-outline" style="flex: 1;" onclick="closeModal('addConcertModal')">
+                        <i class="fas fa-times"></i> İptal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Oturum kontrolü
+        document.addEventListener('DOMContentLoaded', function() {
+            // Admin güvenlik kontrolü
+            if (!localStorage.getItem('adminToken')) {
+                window.location.href = 'admin-login.html';
+                return;
+            }
+
+            loadStats();
+            loadSystemInfo();
+            loadGroupsForConcert();
+            setupEventListeners();
+        });
+
+        function logout() {
+            if (confirm('Çıkış yapmak istediğinize emin misiniz?')) {
+                localStorage.removeItem('adminToken');
+                localStorage.removeItem('adminLastLogin');
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        function loadStats() {
+            try {
+                // LocalStorage'dan grupları al
+                const groupsData = JSON.parse(localStorage.getItem('iconic_groups') || '[]');
+                const concertsData = JSON.parse(localStorage.getItem('iconic_concerts') || '[]');
+                
+                // Toplam grup sayısı
+                document.getElementById('statTotalGroups').textContent = groupsData.length;
+                
+                // Toplam konser sayısı
+                document.getElementById('statTotalConcerts').textContent = concertsData.length;
+                
+                // Yaklaşan konser sayısı
+                const now = new Date();
+                const upcoming = concertsData.filter(c => {
+                    try {
+                        const concertDate = new Date(c.date);
+                        return concertDate > now;
+                    } catch {
+                        return false;
+                    }
+                }).length;
+                document.getElementById('statUpcomingConcerts').textContent = upcoming;
+                
+                // Aktif etkinlik sayısı
+                document.getElementById('statActiveEvents').textContent = upcoming;
+            } catch (error) {
+                console.error('İstatistikler yüklenirken hata:', error);
+            }
+        }
+
+        function loadSystemInfo() {
+            // Son giriş
+            const lastLogin = localStorage.getItem('adminLastLogin');
+            if (lastLogin) {
+                const loginDate = new Date(parseInt(lastLogin));
+                document.getElementById('lastLogin').textContent = loginDate.toLocaleString('tr-TR');
+            } else {
+                document.getElementById('lastLogin').textContent = 'İlk giriş';
+            }
+
+            // Tarayıcı bilgisi
+            const ua = navigator.userAgent;
+            let browser = 'Unknown';
+            if (ua.includes('Chrome')) browser = 'Chrome';
+            else if (ua.includes('Firefox')) browser = 'Firefox';
+            else if (ua.includes('Safari') && !ua.includes('Chrome')) browser = 'Safari';
+            else if (ua.includes('Edge')) browser = 'Edge';
+            document.getElementById('browserInfo').textContent = browser;
+
+            // Ekran çözünürlüğü
+            document.getElementById('screenResolution').textContent = 
+                window.screen.width + 'x' + window.screen.height;
+
+            // IP adresi (basit versiyon)
+            document.getElementById('ipAddress').textContent = 'Bulunuyor...';
+        }
+
+        function loadGroupsForConcert() {
+            try {
+                const groupsData = JSON.parse(localStorage.getItem('iconic_groups') || '[]');
+                const select = document.getElementById('concertGroup');
+                select.innerHTML = '<option value="">Seçiniz</option>';
+                
+                groupsData.forEach(group => {
+                    const option = document.createElement('option');
+                    option.value = group.name || group.id;
+                    option.textContent = group.name || 'İsimsiz Grup';
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Gruplar yüklenirken hata:', error);
+            }
+        }
+
+        function showAddGroupModal() {
+            document.getElementById('addGroupModal').style.display = 'flex';
+        }
+
+        function showAddConcertModal() {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('concertDate').value = now.toISOString().slice(0, 16);
+            document.getElementById('addConcertModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function loadGroupsList() {
+            try {
+                const groupsData = JSON.parse(localStorage.getItem('iconic_groups') || '[]');
+                const container = document.getElementById('groupsTableContainer');
+                
+                if (!groupsData || groupsData.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #b0b0c0;">Henüz grup bulunmuyor</div>';
+                    document.getElementById('groupsSection').style.display = 'block';
+                    return;
+                }
+                
+                let html = '<table class="admin-table">';
+                html += '<tr><th>Grup Adı</th><th>Tür</th><th>Kuruluş</th><th>Ülke</th><th>İşlemler</th></tr>';
+                
+                groupsData.forEach((group, index) => {
+                    html += `
+                        <tr>
+                            <td><strong>${group.name || 'İsimsiz'}</strong></td>
+                            <td>${group.genre || group.type || '-'}</td>
+                            <td>${group.year || group.founded || '-'}</td>
+                            <td>${group.country || group.location || '-'}</td>
+                            <td>
+                                <button class="btn-edit" onclick="editGroup(${index})">
+                                    <i class="fas fa-edit"></i> Düzenle
+                                </button>
+                                <button class="btn-delete" onclick="deleteGroup(${index})">
+                                    <i class="fas fa-trash"></i> Sil
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</table>';
+                container.innerHTML = html;
+                document.getElementById('groupsSection').style.display = 'block';
+            } catch (error) {
+                console.error('Grup listesi yüklenirken hata:', error);
+            }
+        }
+
+        function loadConcertsList() {
+            try {
+                const concertsData = JSON.parse(localStorage.getItem('iconic_concerts') || '[]');
+                const container = document.getElementById('concertsTableContainer');
+                
+                if (!concertsData || concertsData.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #b0b0c0;">Henüz konser bulunmuyor</div>';
+                    document.getElementById('concertsSection').style.display = 'block';
+                    return;
+                }
+                
+                // Konserleri tarihe göre sırala
+                const sortedConcerts = [...concertsData].sort((a, b) => {
+                    try {
+                        return new Date(a.date) - new Date(b.date);
+                    } catch {
+                        return 0;
+                    }
+                });
+                
+                let html = '<table class="admin-table">';
+                html += '<tr><th>Grup</th><th>Tarih</th><th>Mekan</th><th>Şehir</th><th>Durum</th><th>İşlemler</th></tr>';
+                
+                sortedConcerts.forEach((concert, index) => {
+                    let dateStr = '-';
+                    try {
+                        const concertDate = new Date(concert.date);
+                        dateStr = concertDate.toLocaleDateString('tr-TR') + ' ' + 
+                                 concertDate.toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'});
+                    } catch (e) {
+                        dateStr = concert.date || '-';
+                    }
+                    
+                    const now = new Date();
+                    let isPast = false;
+                    try {
+                        isPast = new Date(concert.date) < now;
+                    } catch {}
+                    
+                    html += `
+                        <tr>
+                            <td>${concert.group || concert.title || '-'}</td>
+                            <td>${dateStr}</td>
+                            <td>${concert.venue || '-'}</td>
+                            <td>${concert.city || '-'}</td>
+                            <td><span class="status-badge ${isPast ? 'status-pending' : 'status-active'}">${isPast ? 'Geçmiş' : 'Yaklaşan'}</span></td>
+                            <td>
+                                <button class="btn-edit" onclick="editConcert(${index})">
+                                    <i class="fas fa-edit"></i> Düzenle
+                                </button>
+                                <button class="btn-delete" onclick="deleteConcert(${index})">
+                                    <i class="fas fa-trash"></i> Sil
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</table>';
+                container.innerHTML = html;
+                document.getElementById('concertsSection').style.display = 'block';
+            } catch (error) {
+                console.error('Konser listesi yüklenirken hata:', error);
+            }
+        }
+
+        function setupEventListeners() {
+            // Grup ekleme formu
+            document.getElementById('addGroupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const newGroup = {
+                    id: Date.now(),
+                    name: document.getElementById('groupName').value,
+                    genre: document.getElementById('groupType').value,
+                    year: document.getElementById('groupYear').value,
+                    country: document.getElementById('groupCountry').value,
+                    description: document.getElementById('groupDescription').value,
+                    logo: 'images/logos/default-group.png',
+                    members: [],
+                    discography: []
+                };
+                
+                try {
+                    const groupsData = JSON.parse(localStorage.getItem('iconic_groups') || '[]');
+                    groupsData.push(newGroup);
+                    localStorage.setItem('iconic_groups', JSON.stringify(groupsData));
+                    
+                    loadStats();
+                    loadGroupsForConcert();
+                    loadGroupsList();
+                    closeModal('addGroupModal');
+                    alert('Grup başarıyla eklendi!');
+                    this.reset();
+                } catch (error) {
+                    alert('Grup eklenirken hata oluştu: ' + error.message);
+                }
+            });
+
+            // Konser ekleme formu
+            document.getElementById('addConcertForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const newConcert = {
+                    id: Date.now(),
+                    group: document.getElementById('concertGroup').value,
+                    title: document.getElementById('concertTitle').value,
+                    date: document.getElementById('concertDate').value,
+                    venue: document.getElementById('concertVenue').value,
+                    city: document.getElementById('concertCity').value,
+                    status: document.getElementById('concertStatus').value,
+                    ticketLink: '',
+                    description: 'Yeni konser etkinliği'
+                };
+                
+                try {
+                    const concertsData = JSON.parse(localStorage.getItem('iconic_concerts') || '[]');
+                    concertsData.push(newConcert);
+                    localStorage.setItem('iconic_concerts', JSON.stringify(concertsData));
+                    
+                    loadStats();
+                    loadConcertsList();
+                    closeModal('addConcertModal');
+                    alert('Konser başarıyla eklendi!');
+                    this.reset();
+                } catch (error) {
+                    alert('Konser eklenirken hata oluştu: ' + error.message);
+                }
+            });
+        }
+
+        function editGroup(index) {
+            try {
+                const groupsData = JSON.parse(localStorage.getItem('iconic_groups') || '[]');
+                const group = groupsData[index];
+                
+                const newName = prompt('Yeni grup adı:', group.name || '');
+                if (newName && newName.trim()) {
+                    groupsData[index].name = newName.trim();
+                    localStorage.setItem('iconic_groups', JSON.stringify(groupsData));
+                    loadStats();
+                    loadGroupsForConcert();
+                    loadGroupsList();
+                    alert('Grup başarıyla güncellendi!');
+                }
+            } catch (error) {
+                alert('Grup düzenlenirken hata: ' + error.message);
+            }
+        }
+
+        function deleteGroup(index) {
+            if (confirm('Bu grubu silmek istediğinize emin misiniz?')) {
+                try {
+                    const groupsData = JSON.parse(localStorage.getItem('iconic_groups') || '[]');
+                    groupsData.splice(index, 1);
+                    localStorage.setItem('iconic_groups', JSON.stringify(groupsData));
+                    loadStats();
+                    loadGroupsForConcert();
+                    loadGroupsList();
+                    alert('Grup silindi!');
+                } catch (error) {
+                    alert('Grup silinirken hata: ' + error.message);
+                }
+            }
+        }
+
+        function editConcert(index) {
+            try {
+                const concertsData = JSON.parse(localStorage.getItem('iconic_concerts') || '[]');
+                const concert = concertsData[index];
+                
+                const newVenue = prompt('Yeni mekan:', concert.venue || '');
+                if (newVenue && newVenue.trim()) {
+                    concertsData[index].venue = newVenue.trim();
+                    localStorage.setItem('iconic_concerts', JSON.stringify(concertsData));
+                    loadStats();
+                    loadConcertsList();
+                    alert('Konser başarıyla güncellendi!');
+                }
+            } catch (error) {
+                alert('Konser düzenlenirken hata: ' + error.message);
+            }
+        }
+
+        function deleteConcert(index) {
+            if (confirm('Bu konseri silmek istediğinize emin misiniz?')) {
+                try {
+                    const concertsData = JSON.parse(localStorage.getItem('iconic_concerts') || '[]');
+                    concertsData.splice(index, 1);
+                    localStorage.setItem('iconic_concerts', JSON.stringify(concertsData));
+                    loadStats();
+                    loadConcertsList();
+                    alert('Konser silindi!');
+                } catch (error) {
+                    alert('Konser silinirken hata: ' + error.message);
+                }
+            }
+        }
+
+        function exportData() {
+            try {
+                const groupsData = JSON.parse(localStorage.getItem('iconic_groups') || '[]');
+                const concertsData = JSON.parse(localStorage.getItem('iconic_concerts') || '[]');
+                
+                const data = {
+                    groups: groupsData,
+                    concerts: concertsData,
+                    exportDate: new Date().toISOString(),
+                    exportType: 'Iconic Booking Backup'
+                };
+                
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+                
+                const exportFileName = `iconic-backup-${new Date().toISOString().split('T')[0]}.json`;
+                
+                const link = document.createElement('a');
+                link.setAttribute('href', dataUri);
+                link.setAttribute('download', exportFileName);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                alert('Veri başarıyla yedeklendi!');
+            } catch (error) {
+                alert('Veri yedeklenirken hata: ' + error.message);
+            }
+        }
+
+        function refreshAll() {
+            window.location.reload();
+        }
+
+        // Modal dışına tıklayınca kapat
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

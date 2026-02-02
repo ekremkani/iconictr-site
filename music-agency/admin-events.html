@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etkinlik Yönetimi | Iconic Booking Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="images/logos/iconic-logo.png" alt="Iconic Logo">
+                <h2>Iconic<span>Admin</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="admin-groups.html"><i class="fas fa-users"></i> Grup Yönetimi</a></li>
+                    <li><a href="admin-events.html" class="active"><i class="fas fa-calendar-alt"></i> Etkinlik Yönetimi</a></li>
+                    <li><a href="admin-management.html"><i class="fas fa-handshake"></i> Menajerlik İçeriği</a></li>
+                    <li><a href="admin-settings.html"><i class="fas fa-cog"></i> Ayarlar</a></li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-globe"></i> Siteye Dön
+                </a>
+                <button id="logoutBtn" class="btn btn-danger btn-sm">
+                    <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="header-left">
+                    <h1><i class="fas fa-calendar-alt"></i> Etkinlik Yönetimi</h1>
+                    <p>Konser ve etkinlikleri yönetin</p>
+                </div>
+                <div class="header-right">
+                    <button id="addEventBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Yeni Etkinlik Ekle
+                    </button>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <!-- Etkinlik Listesi -->
+                <div class="admin-form-container">
+                    <h2><i class="fas fa-list"></i> Mevcut Etkinlikler</h2>
+                    
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Etkinlik Adı</th>
+                                    <th>Tarih</th>
+                                    <th>Mekan</th>
+                                    <th>Gruplar</th>
+                                    <th>Durum</th>
+                                    <th>Biletler</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsTable">
+                                <!-- Etkinlikler buraya yüklenecek -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Etkinlik Ekleme/Düzenleme Formu -->
+                <div id="eventFormContainer" class="admin-form-container" style="display: none; margin-top: 2rem;">
+                    <h2 id="formTitle"><i class="fas fa-calendar-plus"></i> Yeni Etkinlik Ekle</h2>
+                    
+                    <form id="eventForm" class="admin-form">
+                        <input type="hidden" id="eventId">
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="eventTitle"><i class="fas fa-heading"></i> Etkinlik Adı *</label>
+                                <input type="text" id="eventTitle" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventSlogan"><i class="fas fa-quote-left"></i> Slogan</label>
+                                <input type="text" id="eventSlogan" placeholder="Kısa ve çarpıcı bir slogan">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="eventDate"><i class="fas fa-calendar-day"></i> Tarih *</label>
+                                <input type="date" id="eventDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventTime"><i class="fas fa-clock"></i> Saat *</label>
+                                <input type="time" id="eventTime" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="eventVenue"><i class="fas fa-map-marker-alt"></i> Mekan *</label>
+                                <input type="text" id="eventVenue" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventAddress"><i class="fas fa-location-dot"></i> Adres</label>
+                                <input type="text" id="eventAddress" placeholder="Tam adres">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="eventAgeLimit"><i class="fas fa-user-clock"></i> Yaş Sınırı</label>
+                                <select id="eventAgeLimit">
+                                    <option value="18+">18+</option>
+                                    <option value="16+">16+</option>
+                                    <option value="13+">13+</option>
+                                    <option value="Her yaş">Her yaş</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventDuration"><i class="fas fa-hourglass-half"></i> Süre</label>
+                                <input type="text" id="eventDuration" placeholder="Örn: 21:00 - 01:00">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventGroups"><i class="fas fa-users"></i> Katılan Gruplar *</label>
+                            <select id="eventGroups" multiple style="height: 150px;">
+                                <!-- Gruplar buraya yüklenecek -->
+                            </select>
+                            <small style="color: var(--text-gray);">Çoklu seçim için Ctrl (Cmd) tuşuna basılı tutun</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventDescription"><i class="fas fa-file-alt"></i> Açıklama *</label>
+                            <textarea id="eventDescription" required></textarea>
+                        </div>
+                        
+                        <!-- Bilet Linkleri (Minimum 3) -->
+                        <div class="form-group">
+                            <label><i class="fas fa-ticket-alt"></i> Bilet Linkleri (En az 3) *</label>
+                            <div id="ticketLinksContainer" class="ticket-links-container">
+                                <div class="ticket-link-group">
+                                    <input type="url" placeholder="Bilet linki 1" class="ticket-link" required>
+                                    <button type="button" class="remove-ticket-link">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div class="ticket-link-group">
+                                    <input type="url" placeholder="Bilet linki 2" class="ticket-link" required>
+                                    <button type="button" class="remove-ticket-link">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div class="ticket-link-group">
+                                    <input type="url" placeholder="Bilet linki 3" class="ticket-link" required>
+                                    <button type="button" class="remove-ticket-link">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" id="addTicketLink" class="add-ticket-link">
+                                <i class="fas fa-plus"></i> Bilet Linki Ekle
+                            </button>
+                        </div>
+                        
+                        <!-- Etkinlik Resmi -->
+                        <div class="form-group">
+                            <label><i class="fas fa-image"></i> Etkinlik Resmi</label>
+                            <div class="file-upload" onclick="document.getElementById('eventImageInput').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Etkinlik resmi yüklemek için tıklayın (PNG, JPG, max 5MB)</p>
+                                <input type="file" id="eventImageInput" accept="image/*" style="display: none;">
+                            </div>
+                            <div id="eventImagePreview" class="image-preview"></div>
+                        </div>
+                        
+                        <!-- Etkinlik Durumu -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="eventStatus"><i class="fas fa-toggle-on"></i> Etkinlik Durumu *</label>
+                                <select id="eventStatus" required>
+                                    <option value="confirmed">Onaylandı</option>
+                                    <option value="pending">Beklemede</option>
+                                    <option value="cancelled">İptal Edildi</option>
+                                    <option value="sold-out">Tükendi</option>
+                                    <option value="postponed">Ertelendi</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eventVisibility"><i class="fas fa-eye"></i> Görünürlük</label>
+                                <div class="status-toggle">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="eventVisibility" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                    <span id="visibilityText">Yayında</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Etiketler -->
+                        <div class="form-group">
+                            <label for="eventTags"><i class="fas fa-tags"></i> Etiketler</label>
+                            <input type="text" id="eventTags" placeholder="Metal, Konser, Canlı Müzik (virgülle ayırın)">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Kaydet
+                            </button>
+                            <button type="button" id="cancelBtn" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> İptal
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script>
+        // Mevcut etkinlikleri yükle
+        function loadEvents() {
+            const events = database.getAllConcerts();
+            const table = document.getElementById('eventsTable');
+            table.innerHTML = '';
+            
+            events.forEach(event => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${event.title}</strong></td>
+                    <td>${event.date}<br><small>${event.time}</small></td>
+                    <td>${event.venue}</td>
+                    <td>${event.groups ? event.groups.length + ' grup' : '0 grup'}</td>
+                    <td><span class="${getStatusClass(event.status)}">${getStatusText(event.status)}</span></td>
+                    <td>${event.ticketLinks ? event.ticketLinks.length + ' link' : '0 link'}</td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="action-btn edit-btn" onclick="editEvent('${event.id}')">
+                                <i class="fas fa-edit"></i> Düzenle
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteEvent('${event.id}')">
+                                <i class="fas fa-trash"></i> Sil
+                            </button>
+                            <button class="action-btn toggle-btn" onclick="toggleEventVisibility('${event.id}', ${event.visibility !== false})">
+                                <i class="fas fa-eye${event.visibility !== false ? '-slash' : ''}"></i> ${event.visibility !== false ? 'Gizle' : 'Göster'}
+                            </button>
+                        </div>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+        
+        // Durum sınıfı ve metni
+        function getStatusClass(status) {
+            switch(status) {
+                case 'confirmed': return 'status-active';
+                case 'pending': return 'status-pending';
+                case 'cancelled': return 'status-inactive';
+                case 'sold-out': return 'status-inactive';
+                case 'postponed': return 'status-pending';
+                default: return 'status-pending';
+            }
+        }
+        
+        function getStatusText(status) {
+            switch(status) {
+                case 'confirmed': return 'Onaylandı';
+                case 'pending': return 'Beklemede';
+                case 'cancelled': return 'İptal Edildi';
+                case 'sold-out': return 'Tükendi';
+                case 'postponed': return 'Ertelendi';
+                default: return 'Beklemede';
+            }
+        }
+        
+        // Grupları dropdown'a yükle
+        function loadGroupsDropdown() {
+            const groups = database.getAllGroups();
+            const dropdown = document.getElementById('eventGroups');
+            dropdown.innerHTML = '';
+            
+            groups.forEach(group => {
+                const option = document.createElement('option');
+                option.value = group.id;
+                option.textContent = group.name;
+                dropdown.appendChild(option);
+            });
+        }
+        
+        // Yeni etkinlik ekleme formunu göster
+        document.getElementById('addEventBtn').addEventListener('click', function() {
+            showEventForm();
+        });
+        
+        // Etkinlik formunu göster
+        function showEventForm(event = null) {
+            const formContainer = document.getElementById('eventFormContainer');
+            const formTitle = document.getElementById('formTitle');
+            
+            if (event) {
+                formTitle.innerHTML = '<i class="fas fa-edit"></i> Etkinlik Düzenle';
+                document.getElementById('eventId').value = event.id;
+                document.getElementById('eventTitle').value = event.title;
+                document.getElementById('eventSlogan').value = event.slogan || '';
+                document.getElementById('eventDate').value = event.date;
+                document.getElementById('eventTime').value = event.time;
+                document.getElementById('eventVenue').value = event.venue;
+                document.getElementById('eventAddress').value = event.address || '';
+                document.getElementById('eventAgeLimit').value = event.ageLimit || '18+';
+                document.getElementById('eventDuration').value = event.duration || '';
+                document.getElementById('eventDescription').value = event.description || '';
+                document.getElementById('eventStatus').value = event.status || 'pending';
+                document.getElementById('eventTags').value = event.tags ? event.tags.join(', ') : '';
+                document.getElementById('eventVisibility').checked = event.visibility !== false;
+                document.getElementById('visibilityText').textContent = event.visibility !== false ? 'Yayında' : 'Gizli';
+                
+                // Grupları seç
+                const groupsDropdown = document.getElementById('eventGroups');
+                if (event.groups && Array.isArray(event.groups)) {
+                    for (let i = 0; i < groupsDropdown.options.length; i++) {
+                        groupsDropdown.options[i].selected = event.groups.includes(groupsDropdown.options[i].value);
+                    }
+                }
+                
+                // Bilet linklerini yükle
+                const ticketContainer = document.getElementById('ticketLinksContainer');
+                ticketContainer.innerHTML = '';
+                if (event.ticketLinks && Array.isArray(event.ticketLinks)) {
+                    event.ticketLinks.forEach((link, index) => {
+                        addTicketLinkField(link);
+                    });
+                } else {
+                    // En az 3 boş alan ekle
+                    for (let i = 0; i < 3; i++) {
+                        addTicketLinkField('');
+                    }
+                }
+            } else {
+                formTitle.innerHTML = '<i class="fas fa-calendar-plus"></i> Yeni Etkinlik Ekle';
+                document.getElementById('eventForm').reset();
+                document.getElementById('eventId').value = '';
+                document.getElementById('eventVisibility').checked = true;
+                document.getElementById('visibilityText').textContent = 'Yayında';
+                
+                // En az 3 bilet linki alanı ekle
+                const ticketContainer = document.getElementById('ticketLinksContainer');
+                ticketContainer.innerHTML = '';
+                for (let i = 0; i < 3; i++) {
+                    addTicketLinkField('');
+                }
+            }
+            
+            formContainer.style.display = 'block';
+            window.scrollTo({ top: formContainer.offsetTop, behavior: 'smooth' });
+        }
+        
+        // Bilet linki alanı ekle
+        function addTicketLinkField(value = '') {
+            const container = document.getElementById('ticketLinksContainer');
+            const linkGroup = document.createElement('div');
+            linkGroup.className = 'ticket-link-group';
+            
+            linkGroup.innerHTML = `
+                <input type="url" placeholder="Bilet linki" class="ticket-link" value="${value}" required>
+                <button type="button" class="remove-ticket-link">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(linkGroup);
+            
+            // Silme butonuna event listener ekle
+            linkGroup.querySelector('.remove-ticket-link').addEventListener('click', function() {
+                // En az 3 alan kalmasını sağla
+                if (container.children.length > 3) {
+                    container.removeChild(linkGroup);
+                } else {
+                    alert('En az 3 bilet linki alanı olmalıdır!');
+                }
+            });
+        }
+        
+        // Bilet linki ekle butonu
+        document.getElementById('addTicketLink').addEventListener('click', function() {
+            addTicketLinkField();
+        });
+        
+        // Etkinlik düzenle
+        function editEvent(eventId) {
+            const event = database.getConcert(eventId);
+            if (event) {
+                showEventForm(event);
+            }
+        }
+        
+        // Etkinlik sil
+        function deleteEvent(eventId) {
+            if (confirm('Bu etkinliği silmek istediğinize emin misiniz? Bu işlem geri alınamaz!')) {
+                database.deleteConcert(eventId);
+                loadEvents();
+                alert('Etkinlik başarıyla silindi!');
+            }
+        }
+        
+        // Etkinlik görünürlüğünü değiştir
+        function toggleEventVisibility(eventId, isVisible) {
+            const event = database.getConcert(eventId);
+            if (event) {
+                event.visibility = !isVisible;
+                database.updateConcert(eventId, event);
+                loadEvents();
+                alert(`Etkinlik ${isVisible ? 'gizlendi' : 'yayına alındı'}!`);
+            }
+        }
+        
+        // Form gönderimi
+        document.getElementById('eventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Bilet linklerini topla
+            const ticketLinks = [];
+            document.querySelectorAll('.ticket-link').forEach(input => {
+                if (input.value.trim()) {
+                    ticketLinks.push(input.value.trim());
+                }
+            });
+            
+            // En az 3 bilet linki kontrolü
+            if (ticketLinks.length < 3) {
+                alert('En az 3 bilet linki eklemelisiniz!');
+                return;
+            }
+            
+            // Seçili grupları topla
+            const selectedGroups = [];
+            const groupsDropdown = document.getElementById('eventGroups');
+            for (let i = 0; i < groupsDropdown.options.length; i++) {
+                if (groupsDropdown.options[i].selected) {
+                    selectedGroups.push(groupsDropdown.options[i].value);
+                }
+            }
+            
+            // En az 1 grup kontrolü
+            if (selectedGroups.length === 0) {
+                alert('En az 1 grup seçmelisiniz!');
+                return;
+            }
+            
+            const eventId = document.getElementById('eventId').value || database.generateId('event_');
+            const eventData = {
+                id: eventId,
+                title: document.getElementById('eventTitle').value,
+                slogan: document.getElementById('eventSlogan').value,
+                date: document.getElementById('eventDate').value,
+                time: document.getElementById('eventTime').value,
+                venue: document.getElementById('eventVenue').value,
+                address: document.getElementById('eventAddress').value,
+                ageLimit: document.getElementById('eventAgeLimit').value,
+                duration: document.getElementById('eventDuration').value,
+                groups: selectedGroups,
+                description: document.getElementById('eventDescription').value,
+                ticketLinks: ticketLinks,
+                status: document.getElementById('eventStatus').value,
+                visibility: document.getElementById('eventVisibility').checked,
+                tags: document.getElementById('eventTags').value ? document.getElementById('eventTags').value.split(',').map(tag => tag.trim()) : [],
+                image: 'images/events/default-event.jpg' // Varsayılan resim
+            };
+            
+            if (eventId.includes('event_')) {
+                // Yeni etkinlik
+                database.addConcert(eventData);
+                alert('Etkinlik başarıyla eklendi!');
+            } else {
+                // Etkinlik güncelle
+                database.updateConcert(eventId, eventData);
+                alert('Etkinlik başarıyla güncellendi!');
+            }
+            
+            loadEvents();
+            document.getElementById('eventFormContainer').style.display = 'none';
+        });
+        
+        // İptal butonu
+        document.getElementById('cancelBtn').addEventListener('click', function() {
+            document.getElementById('eventFormContainer').style.display = 'none';
+        });
+        
+        // Görünürlük toggle değişikliği
+        document.getElementById('eventVisibility').addEventListener('change', function() {
+            document.getElementById('visibilityText').textContent = this.checked ? 'Yayında' : 'Gizli';
+        });
+        
+        // Çıkış butonu
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Çıkış yapmak istediğinize emin misiniz?')) {
+                window.location.href = 'index.html';
+            }
+        });
+        
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEvents();
+            loadGroupsDropdown();
+        });
+    </script>
+</body>
+</html>

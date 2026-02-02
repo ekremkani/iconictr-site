@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menajerlik Hizmetleri | Iconic Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+    <style>
+        /* SEKME STİLLERİ - MEVCUT TEMAYA UYGUN */
+        .tabs-container {
+            margin: 3rem 0;
+            background: var(--card-dark);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-dark);
+        }
+        
+        .tabs-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid var(--border-dark);
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 14px 32px;
+            background: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            color: var(--text-gray);
+            border-radius: var(--border-radius-sm);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tab-btn:hover {
+            color: var(--text-light);
+            border-color: var(--accent-blue);
+            background: rgba(0, 180, 216, 0.1);
+        }
+        
+        .tab-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(0, 180, 216, 0.3);
+        }
+        
+        .tab-btn.active::after {
+            display: none;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* MENAJERLİK HİZMETLERİ STİLLERİ */
+        .managerial-services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .managerial-service-item {
+            background: var(--card-dark);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border-left: 4px solid var(--accent-blue);
+            transition: var(--transition);
+            border: 1px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .managerial-service-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-primary);
+        }
+        
+        .managerial-service-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow);
+        }
+        
+        .managerial-service-item h3 {
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .managerial-service-item h3 i {
+            font-size: 1.2rem;
+        }
+        
+        .managerial-service-item p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* HİZMET KARTLARI */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .service-card {
+            background: var(--card-dark);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-card h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* HERO GÜNCELLEMESİ - MEVCUT HERO STİLİNE UYGUN */
+        .management-hero {
+            padding: 160px 0 80px;
+            background: 
+                linear-gradient(rgba(10, 10, 15, 0.9), rgba(20, 20, 31, 0.95)),
+                url('../images/heroes/hero-bg-dark.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+        
+        .management-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 180, 216, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(255, 179, 71, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+        
+        .management-hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .management-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 5px 15px rgba(0, 180, 216, 0.3);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .management-hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray-light);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        /* SÜREÇ BÖLÜMÜ GÜNCELLEMESİ */
+        .process-section {
+            padding: 5rem 0;
+            background: var(--secondary-dark);
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .process-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(157, 78, 221, 0.1) 0%, transparent 50%);
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .process-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-dark);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-dark);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .process-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(0, 180, 216, 0.05) 100%);
+            z-index: 0;
+        }
+        
+        .process-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow);
+        }
+        
+        .process-number {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(0, 180, 216, 0.3);
+        }
+        
+        .process-item h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .process-item p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* CTA BÖLÜMÜ GÜNCELLEMESİ */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--primary-dark) 100%);
+            margin-top: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(0, 180, 216, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 179, 71, 0.1) 0%, transparent 50%);
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-content h2 {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .cta-content p {
+            color: var(--text-gray-light);
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* RESPONSIVE DÜZENLEMELER */
+        @media (max-width: 992px) {
+            .management-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .tabs-container {
+                padding: 2rem;
+            }
+            
+            .services-grid,
+            .managerial-services-list {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .tabs-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .management-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .management-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+            
+            .process-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .service-card,
+            .managerial-service-item {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .management-hero {
+                padding: 140px 0 60px;
+            }
+            
+            .tabs-container {
+                padding: 1.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                <div class="logo-text">Iconic<span>Booking</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="groups.html">Gruplar</a></li>
+                <li><a href="calendar.html">Konserler</a></li>
+                <li><a href="management.html" class="active">Menajerlik</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li><a href="admin-login.html" class="btn-contact">Admin Giriş</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="management-hero">
+        <div class="container">
+            <h1>IconicBooking Menajerlik</h1>
+            <p>Yarınını da planlıyoruz. Her sanatçıya özel stratejiler geliştirerek, uzun vadeli başarı hedefliyoruz.</p>
+            <div class="hero-buttons">
+                <a href="#menajerlik" class="btn btn-primary">
+                    <i class="fas fa-user-tie"></i> Menajerlik Hizmetleri
+                </a>
+                <a href="#hizmetler" class="btn btn-secondary">
+                    <i class="fas fa-list-check"></i> Hizmet Alanlarımız
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKME YAPISI -->
+    <section class="container">
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="menajerlik">
+                    <i class="fas fa-user-tie"></i> Menajerlik Hizmetleri
+                </button>
+                <button class="tab-btn" data-tab="hizmetler">
+                    <i class="fas fa-list-check"></i> Hizmet Alanlarımız
+                </button>
+            </div>
+            
+            <!-- MENAJERLİK HİZMETLERİ SEKME İÇERİĞİ -->
+            <div id="menajerlik" class="tab-content active">
+                <h2 style="color: var(--text-light); margin-bottom: 1.5rem; font-size: 2.2rem;">Kapsamlı Menajerlik Hizmetlerimiz</h2>
+                <p style="color: var(--text-gray-light); margin-bottom: 2.5rem; font-size: 1.1rem;">
+                    IconicBooking olarak, sanatçılarınıza aşağıdaki kapsamlı menajerlik hizmetlerini sunuyoruz:
+                </p>
+                
+                <div class="managerial-services-list">
+                    <div class="managerial-service-item">
+                        <h3><i class="fas fa-bullseye"></i> Kariyer Danışmanlığı</h3>
+                        <p>Uzun vadeli kariyer stratejileri, hedef belirleme ve gelişim planlaması. Sanatçınızın potansiyelini maksimuma çıkaracak yol haritası.</p>
+                    </div>
+                    
+                    <div class="managerial-service-item">
+                        <h3><i class="fas fa-handshake"></i> Profesyonel Temsil</h3>
+                        <p>Medya, markalar ve sektör profesyonelleri ile ilişkilerin yönetimi. Sanatçınızı en iyi şekilde temsil ediyoruz.</p>
+                    </div>
+                    
+                    <div class="managerial-service-item">
+                        <h3><i class="fas fa-calendar-day"></i> Günlük İş Takibi</h3>
+                        <p>Randevu, seyahat, günlük program ve iletişim koordinasyonu. Sanatçınız sanatına odaklansın, gerisini biz hallederiz.</p>
+                    </div>
+                    
+                    <div class="managerial-service-item">
+                        <h3><i class="fas fa-users"></i> Stratejik İşbirlikleri</h3>
+                        <p>Sanatçıya uygun proje, sponsorluk ve işbirlikleri geliştirme. Doğru partnerlerle büyüme fırsatları yaratıyoruz.</p>
+                    </div>
+                    
+                    <div class="managerial-service-item">
+                        <h3><i class="fas fa-fire-extinguisher"></i> Kriz Yönetimi</h3>
+                        <p>Olumsuz durumlarda profesyonel iletişim ve çözüm üretme. Zor zamanlarda yanınızdayız.</p>
+                    </div>
+                    
+                    <div class="managerial-service-item">
+                        <h3><i class="fas fa-crown"></i> Marka Yönetimi</h3>
+                        <p>Sanatçı markasının geliştirilmesi, konumlandırma ve değer artırıcı stratejiler.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="contact.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 40px;">
+                        <i class="fas fa-handshake"></i> Menajerlik Talebi Gönder
+                    </a>
+                </div>
+            </div>
+            
+            <!-- HİZMET ALANLARIMIZ SEKME İÇERİĞİ -->
+            <div id="hizmetler" class="tab-content">
+                <h2 style="color: var(--text-light); margin-bottom: 1.5rem; font-size: 2.2rem;">Profesyonel Hizmet Alanlarımız</h2>
+                <p style="color: var(--text-gray-light); margin-bottom: 2.5rem; font-size: 1.1rem;">
+                    Sanatçılarımıza sunduğumuz kapsamlı hizmetler:
+                </p>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <span class="service-icon">🎤</span>
+                        <h3>Konser & Booking</h3>
+                        <p>Yerel ve uluslararası konser organizasyonu, turne planlaması, sahne koordinasyonu</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <span class="service-icon">📈</span>
+                        <h3>Kariyer Yönetimi</h3>
+                        <p>Uzun vadeli kariyer planlaması ve gelişimi, markalaşma süreçleri</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <span class="service-icon">📑</span>
+                        <h3>Sözleşme Yönetimi</h3>
+                        <p>Profesyonel sözleşme görüşmeleri, hak takibi, yasal danışmanlık</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <span class="service-icon">📢</span>
+                        <h3>PR & Marketing</h3>
+                        <p>Medya ilişkileri, sosyal medya yönetimi, marka danışmanlığı, basın bültenleri</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <span class="service-icon">🎵</span>
+                        <h3>Produksiyon</h3>
+                        <p>Stüdyo kayıt, müzik prodüksiyonu, video klip çekimi, kreatif süreç danışmanlığı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title">Çalışma Sürecimiz</h2>
+            
+            <div class="process-grid">
+                <div class="process-item">
+                    <div class="process-number">1</div>
+                    <h3>Değerlendirme</h3>
+                    <p>Sanatçının mevcut durumu, hedefleri ve potansiyeli kapsamlı şekilde analiz edilir.</p>
+                </div>
+                
+                <div class="process-item">
+                    <div class="process-number">2</div>
+                    <h3>Strateji</h3>
+                    <p>Kişiye özel kariyer stratejisi ve detaylı aksiyon planı oluşturulur.</p>
+                </div>
+                
+                <div class="process-item">
+                    <div class="process-number">3</div>
+                    <h3>Uygulama</h3>
+                    <p>Plan aşama aşama hayata geçirilir, performans sürekli takip edilir.</p>
+                </div>
+                
+                <div class="process-item">
+                    <div class="process-number">4</div>
+                    <h3>Optimizasyon</h3>
+                    <p>Sürekli iyileştirme, analiz ve strateji güncellemeleri yapılır.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Menajerlik Hizmetlerimizden Yararlanın</h2>
+                <p>
+                    Profesyonel ekibimizle kariyerinizi bir üst seviyeye taşıyın. 15 yıllık sektör tecrübemizle 
+                    size özel çözümler sunalım ve metal müzik kariyerinizi global sahnelere taşıyalım.
+                </p>
+                
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 40px;">
+                        <i class="fas fa-handshake"></i> Ücretsiz Danışmanlık Al
+                    </a>
+                    <a href="tel:+905302376307" class="btn btn-secondary" style="font-size: 1.1rem; padding: 15px 40px;">
+                        <i class="fas fa-phone"></i> Hemen Ara: +90 530 237 63 07
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                        <div class="logo-text">Iconic<span>Booking</span></div>
+                    </a>
+                    <p>Türkiye'nin önde gelen metal müzik booking ve menajerlik ajansı.</p>
+                    
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1DkcSFbNuv/" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/iconic_event_booking" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="groups.html">Gruplar</a></li>
+                        <li><a href="calendar.html">Konserler</a></li>
+                        <li><a href="management.html" class="active">Menajerlik</a></li>
+                        <li><a href="contact.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hizmetlerimiz</h4>
+                    <ul>
+                        <li><a href="management.html">Konser Booking</a></li>
+                        <li><a href="management.html">Kariyer Yönetimi</a></li>
+                        <li><a href="management.html">PR & Marketing</a></li>
+                        <li><a href="management.html">Prodüksiyon</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Ankara, Türkiye</li>
+                        <li><i class="fas fa-phone"></i> +90 530 237 63 07</li>
+                        <li><i class="fas fa-envelope"></i> info@iconictr.com</li>
+                        <li><i class="fas fa-clock"></i> Hafta İçi: 09:00 - 18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear">2026</span> Iconic Booking & Management Agency. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GLOBAL CONTACT BUTTONS -->
+    <div class="global-contact">
+        <a href="https://wa.me/905302376307" target="_blank" class="contact-button whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="tooltip">WhatsApp</span>
+        </a>
+        <a href="tel:+905302376307" class="contact-button phone">
+            <i class="fas fa-phone"></i>
+            <span class="tooltip">Ara</span>
+        </a>
+        <a href="mailto:info@iconictr.com" class="contact-button email">
+            <i class="fas fa-envelope"></i>
+            <span class="tooltip">E-posta</span>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (mobileMenuBtn && navLinks) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+        
+        // Yıl otomatik güncelleme - 2026 olarak ayarlandı
+        document.getElementById('currentYear').textContent = '2026';
+        
+        // SEKME DEĞİŞTİRME
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Tüm sekme butonlarından active classını kaldır
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Tüm sekme içeriklerini gizle
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Tıklanan butona active classını ekle
+                    button.classList.add('active');
+                    
+                    // Tıklanan butonun data-tab değerine göre ilgili içeriği göster
+                    const tabId = button.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Hero butonları için sekme geçişi
+            document.querySelectorAll('.hero-buttons a').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const tabId = this.getAttribute('href').substring(1);
+                        const targetTabBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+                        
+                        if (targetTabBtn) {
+                            // Tüm sekme butonlarından active classını kaldır
+                            tabButtons.forEach(btn => btn.classList.remove('active'));
+                            
+                            // Tüm sekme içeriklerini gizle
+                            tabContents.forEach(content => content.classList.remove('active'));
+                            
+                            // Hedef butona active classını ekle
+                            targetTabBtn.classList.add('active');
+                            document.getElementById(tabId).classList.add('active');
+                            
+                            // Sayfayı sekme bölümüne kaydır
+                            document.querySelector('.tabs-container').scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Iconic Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+    <style>
+        /* Yan menü ve dashboard stilleri */
+        .admin-container {
+            display: flex;
+            min-height: calc(100vh - 140px); /* Navbar ve footer yüksekliği kadar çıkar */
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: var(--card-dark);
+            border-right: 1px solid var(--border-dark);
+            padding: 1.5rem;
+        }
+
+        .admin-content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-gray);
+            text-decoration: none;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(0, 180, 216, 0.1);
+            color: var(--accent-blue);
+        }
+
+        .sidebar-menu a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-dark);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border-dark);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .quick-actions {
+            margin-top: 2rem;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .action-card {
+            background: var(--card-dark);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border-dark);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .action-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .action-card i {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .action-card h3 {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .action-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                <div class="logo-text">Iconic<span>Booking</span></div>
+            </a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="groups.html">Gruplar</a></li>
+                <li><a href="calendar.html">Konserler</a></li>
+                <li><a href="management.html">Menajerlik</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li><a href="admin.html" class="btn-contact active">Admin Panel</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" style="padding: 100px 0 50px;">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <p>Iconic Booking yönetim paneli. Konser, grup ve içerik yönetimi için kullanılır.</p>
+        </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section class="admin-dashboard">
+        <div class="container admin-container">
+            <!-- Yan Menü -->
+            <aside class="admin-sidebar">
+                <h2 style="color: var(--text-light); margin-bottom: 1.5rem; font-size: 1.5rem;">Admin Paneli</h2>
+                <ul class="sidebar-menu">
+                    <li><a href="admin.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="admin-groups.html"><i class="fas fa-users"></i> Grup Yönetimi</a></li>
+                    <li><a href="admin-events.html"><i class="fas fa-calendar-alt"></i> Etkinlik Yönetimi</a></li>
+                    <li><a href="admin-management.html"><i class="fas fa-handshake"></i> Menajerlik İçeriği</a></li>
+                    <li><a href="admin-settings.html"><i class="fas fa-cog"></i> Ayarlar</a></li>
+                </ul>
+            </aside>
+
+            <!-- Ana İçerik -->
+            <main class="admin-content">
+                <h2 style="color: var(--text-light); margin-bottom: 1.5rem;">Hoş Geldiniz, Admin</h2>
+                
+                <!-- İstatistik Kartları -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="totalGroups">0</h3>
+                        <p>Toplam Grup</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3 id="upcomingConcerts">0</h3>
+                        <p>Yaklaşan Konser</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-music"></i>
+                        <h3 id="totalConcerts">0</h3>
+                        <p>Toplam Konser</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 id="activeBookings">0</h3>
+                        <p>Aktif Bookings</p>
+                    </div>
+                </div>
+
+                <!-- Hızlı İşlemler -->
+                <div class="quick-actions">
+                    <h3 style="color: var(--text-light); margin-bottom: 1rem;">Hızlı İşlemler</h3>
+                    <div class="actions-grid">
+                        <a href="admin-groups.html?action=add" class="action-card">
+                            <i class="fas fa-plus-circle"></i>
+                            <h3>Yeni Grup Ekle</h3>
+                            <p>Yeni bir müzik grubu ekleyin</p>
+                        </a>
+                        <a href="admin-events.html?action=add" class="action-card">
+                            <i class="fas fa-calendar-plus"></i>
+                            <h3>Yeni Etkinlik Ekle</h3>
+                            <p>Yeni bir konser etkinliği oluşturun</p>
+                        </a>
+                        <a href="admin-events.html" class="action-card">
+                            <i class="fas fa-ticket-alt"></i>
+                            <h3>Bilet Linkleri</h3>
+                            <p>Etkinliklere bilet linki ekleyin</p>
+                        </a>
+                        <a href="admin-groups.html" class="action-card">
+                            <i class="fas fa-eye-slash"></i>
+                            <h3>Pasifleştirme</h3>
+                            <p>Grupları veya etkinlikleri gizleyin</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Son Eklenenler -->
+                <div style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h3 style="color: var(--text-light); margin-bottom: 1rem;">Son Eklenen Gruplar</h3>
+                        <div id="recentGroups" style="background: var(--card-dark); border-radius: var(--border-radius); border: 1px solid var(--border-dark); padding: 1rem;">
+                            <!-- Gruplar buraya yüklenecek -->
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--text-light); margin-bottom: 1rem;">Yaklaşan Etkinlikler</h3>
+                        <div id="recentEvents" style="background: var(--card-dark); border-radius: var(--border-radius); border: 1px solid var(--border-dark); padding: 1rem;">
+                            <!-- Etkinlikler buraya yüklenecek -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                        <div class="logo-text">Iconic<span>Booking</span></div>
+                    </a>
+                    <p>Türkiye'nin önde gelen metal müzik booking ve menajerlik ajansı.</p>
+                    
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1DkcSFbNuv/" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/iconic_event_booking" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="groups.html">Gruplar</a></li>
+                        <li><a href="calendar.html">Konserler</a></li>
+                        <li><a href="management.html">Menajerlik</a></li>
+                        <li><a href="contact.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Ankara, Türkiye</li>
+                        <li><i class="fas fa-phone"></i> +90 530 237 63 07</li>
+                        <li><i class="fas fa-envelope"></i> info@iconictr.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Iconic Booking & Management Agency. Tüm hakları saklıdır.</p>
+                <p style="color: var(--text-gray); font-size: 0.8rem; margin-top: 1rem;">
+                    <i class="fas fa-lock"></i> Admin Panel - Sadece yetkili personel için
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GLOBAL CONTACT BUTTONS -->
+    <div class="global-contact">
+        <a href="https://wa.me/905302376307" target="_blank" class="contact-button whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="tooltip">WhatsApp</span>
+        </a>
+        <a href="tel:+905302376307" class="contact-button phone">
+            <i class="fas fa-phone"></i>
+            <span class="tooltip">Ara</span>
+        </a>
+        <a href="mailto:info@iconictr.com" class="contact-button email">
+            <i class="fas fa-envelope"></i>
+            <span class="tooltip">E-posta</span>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Dashboard İstatistiklerini Yükle
+        document.addEventListener('DOMContentLoaded', function() {
+            // data.js'deki database instance'ını kullanarak istatistikleri al
+            // Eğer data.js yüklüyse, database objesine erişebiliriz.
+            if (typeof database !== 'undefined') {
+                const stats = database.getStats();
+                document.getElementById('totalGroups').textContent = stats.totalGroups;
+                document.getElementById('upcomingConcerts').textContent = stats.upcomingConcerts;
+                document.getElementById('totalConcerts').textContent = stats.totalConcerts;
+                // Aktif bookings için şimdilik 0
+                document.getElementById('activeBookings').textContent = 0;
+
+                // Son eklenen gruplar (en son 3 grup)
+                const groups = database.getAllGroups();
+                const recentGroups = groups.slice(-3);
+                const recentGroupsContainer = document.getElementById('recentGroups');
+                recentGroups.forEach(group => {
+                    const groupElement = document.createElement('div');
+                    groupElement.style.padding = '0.5rem';
+                    groupElement.style.borderBottom = '1px solid var(--border-dark)';
+                    groupElement.innerHTML = `<strong>${group.name}</strong> - ${group.genre}`;
+                    recentGroupsContainer.appendChild(groupElement);
+                });
+
+                // Yaklaşan etkinlikler
+                const events = database.getUpcomingConcerts();
+                const recentEventsContainer = document.getElementById('recentEvents');
+                events.slice(0, 3).forEach(event => {
+                    const eventElement = document.createElement('div');
+                    eventElement.style.padding = '0.5rem';
+                    eventElement.style.borderBottom = '1px solid var(--border-dark)';
+                    eventElement.innerHTML = `<strong>${event.title}</strong> - ${event.date}`;
+                    recentEventsContainer.appendChild(eventElement);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

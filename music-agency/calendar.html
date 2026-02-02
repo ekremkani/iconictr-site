@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konser Takvimi | Iconic Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+</head>
+<body>
+<!-- NAVBAR kısmını şu şekilde güncelleyin: -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                <div class="logo-text">Iconic<span>Booking</span></div>
+            </a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="groups.html">Gruplar</a></li>
+                <li><a href="calendar.html" class="active">Konserler</a></li>
+                <li><a href="management.html">Menajerlik</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li><a href="manage_x7y9z.html" class="btn-contact">Admin Panel</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Konser Takvimi</h1>
+            <p>Iconic Booking tarafından organize edilen tüm konserler ve etkinlikler. Biletlerinizi erken alın, yerinizi garantileyin!</p>
+        </div>
+    </section>
+
+    <!-- UPCOMING CONCERTS -->
+    <section class="upcoming-concerts">
+        <div class="container">
+            <div class="concerts-list">
+                <!-- Konser 1: Eric Huthence - 11 Nisan 2026 -->
+                <div class="concert-item">
+                    <div class="concert-header">
+                        <h3>Eric Huthence - Exclusive DJ Performance</h3>
+                        <div class="concert-status confirmed">Onaylandı</div>
+                    </div>
+                    <div class="concert-info">
+                        <p><i class="fas fa-calendar"></i> 11 Nisan 2026, Cumartesi</p>
+                        <p><i class="fas fa-clock"></i> 23:00</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Route Club, Ankara</p>
+                        <p><i class="fas fa-users"></i> Eric Huthence</p>
+                        <p><i class="fas fa-tag"></i> Electronic, Metal DJ Set</p>
+                    </div>
+                    <div class="concert-actions">
+                        <button class="btn-ticket" disabled>
+                            <i class="fas fa-ticket-alt"></i> Yakında Satışta
+                        </button>
+                        <button class="btn-details" onclick="showEventDetails('eric')">
+                            Detaylar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Konser 2: Sirenia & Dragonborn - 10 Mayıs 2025 -->
+                <div class="concert-item">
+                    <div class="concert-header">
+                        <h3>100% Metal Sunar: Sirenia & Dragonborn</h3>
+                        <div class="concert-status confirmed">Onaylandı</div>
+                    </div>
+                    <div class="concert-info">
+                        <p><i class="fas fa-calendar"></i> 10 Mayıs 2025, Cumartesi</p>
+                        <p><i class="fas fa-clock"></i> 21:00</p>
+                        <p><i class="fas fa-map-marker-alt"></i> If Performance Hall, Beşiktaş/İstanbul</p>
+                        <p><i class="fas fa-users"></i> Dragonborn, Sirenia</p>
+                        <p><i class="fas fa-tag"></i> Gothic Metal, Epic Metal</p>
+                    </div>
+                    <div class="concert-actions">
+                        <a href="https://www.biletix.com/etkinlik/5MKV0/TURKIYE/tr" target="_blank" class="btn-ticket">
+                            <i class="fas fa-ticket-alt"></i> Bilet Al
+                        </a>
+                        <a href="https://www.bubilet.com.tr/istanbul/etkinlik/-100-metal-sunar-sirenia" target="_blank" class="btn-details">
+                            Alternatif Bilet
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Konser 3: Kaira, Yaşru, Dragonborn - 5 Haziran 2025 -->
+                <div class="concert-item">
+                    <div class="concert-header">
+                        <h3>Kaira, Yaşru, Dragonborn - İstanbul Turne</h3>
+                        <div class="concert-status confirmed">Onaylandı</div>
+                    </div>
+                    <div class="concert-info">
+                        <p><i class="fas fa-calendar"></i> 5 Haziran 2025, Perşembe</p>
+                        <p><i class="fas fa-clock"></i> 20:30</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Roxy Club, İstanbul</p>
+                        <p><i class="fas fa-users"></i> Kaira, Yaşru, Dragonborn</p>
+                        <p><i class="fas fa-tag"></i> Pagan Metal, Folk Metal, Epic Metal</p>
+                    </div>
+                    <div class="concert-actions">
+                        <a href="https://www.biletix.com/etkinlik/5KVL0/TURKIYE/tr" target="_blank" class="btn-ticket">
+                            <i class="fas fa-ticket-alt"></i> Bilet Al
+                        </a>
+                        <a href="https://www.bubilet.com.tr/istanbul/etkinlik/-100-metal-sunar-kaira-yasru-dragonborn" target="_blank" class="btn-details">
+                            Alternatif Bilet
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Konser 4: Kaira & Dragonborn - Ankara - 6 Haziran 2025 -->
+                <div class="concert-item">
+                    <div class="concert-header">
+                        <h3>Kaira & Dragonborn - Ankara Ayağı</h3>
+                        <div class="concert-status confirmed">Onaylandı</div>
+                    </div>
+                    <div class="concert-info">
+                        <p><i class="fas fa-calendar"></i> 6 Haziran 2025, Cuma</p>
+                        <p><i class="fas fa-clock"></i> 21:00</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Tosca Play, Ankara</p>
+                        <p><i class="fas fa-users"></i> Kaira, Dragonborn</p>
+                        <p><i class="fas fa-tag"></i> Pagan Metal, Epic Metal</p>
+                    </div>
+                    <div class="concert-actions">
+                        <button class="btn-ticket" disabled>
+                            <i class="fas fa-ticket-alt"></i> Yakında Satışta
+                        </button>
+                        <button class="btn-details" onclick="showEventDetails('kaira-ankara')">
+                            Detaylar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Konser 5: Kaira & Dragonborn - Antalya - 7 Haziran 2025 -->
+                <div class="concert-item">
+                    <div class="concert-header">
+                        <h3>Kaira & Dragonborn - Antalya Ayağı</h3>
+                        <div class="concert-status confirmed">Onaylandı</div>
+                    </div>
+                    <div class="concert-info">
+                        <p><i class="fas fa-calendar"></i> 7 Haziran 2025, Cumartesi</p>
+                        <p><i class="fas fa-clock"></i> 20:00</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Holly Stone, Antalya</p>
+                        <p><i class="fas fa-users"></i> Kaira, Dragonborn</p>
+                        <p><i class="fas fa-tag"></i> Pagan Metal, Epic Metal</p>
+                    </div>
+                    <div class="concert-actions">
+                        <a href="https://www.biletix.com/etkinlik/5MKV1/TURKIYE/tr" target="_blank" class="btn-ticket">
+                            <i class="fas fa-ticket-alt"></i> Bilet Al
+                        </a>
+                        <button class="btn-details" onclick="showEventDetails('kaira-antalya')">
+                            Detaylar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CALENDAR VIEW -->
+            <div style="margin-top: 3rem; padding: 2rem; background: var(--card-dark); border-radius: var(--border-radius);">
+                <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-light);">Takvim Görünümü</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                    <div class="month-calendar">
+                        <h4 style="text-align: center; color: var(--accent-gold); margin-bottom: 1rem;">Nisan 2026</h4>
+                        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center;">
+                            <div style="color: var(--text-gray); padding: 5px;">Pzt</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Sal</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Çar</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Per</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Cum</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Cmt</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Paz</div>
+                            
+                            <!-- Days -->
+                            <div style="padding: 10px; background: rgba(0, 180, 216, 0.1); border-radius: 5px; color: var(--accent-blue); font-weight: bold;">11</div>
+                        </div>
+                        <p style="text-align: center; margin-top: 1rem; color: var(--text-gray);">
+                            <i class="fas fa-music"></i> 11 Nisan: Eric Huthence
+                        </p>
+                    </div>
+                    
+                    <div class="month-calendar">
+                        <h4 style="text-align: center; color: var(--accent-gold); margin-bottom: 1rem;">Mayıs 2025</h4>
+                        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center;">
+                            <div style="color: var(--text-gray); padding: 5px;">Pzt</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Sal</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Çar</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Per</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Cum</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Cmt</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Paz</div>
+                            
+                            <!-- Days -->
+                            <div style="padding: 10px; background: rgba(0, 180, 216, 0.1); border-radius: 5px; color: var(--accent-blue); font-weight: bold;">10</div>
+                        </div>
+                        <p style="text-align: center; margin-top: 1rem; color: var(--text-gray);">
+                            <i class="fas fa-music"></i> 10 Mayıs: Sirenia & Dragonborn
+                        </p>
+                    </div>
+                    
+                    <div class="month-calendar">
+                        <h4 style="text-align: center; color: var(--accent-gold); margin-bottom: 1rem;">Haziran 2025</h4>
+                        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center;">
+                            <div style="color: var(--text-gray); padding: 5px;">Pzt</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Sal</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Çar</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Per</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Cum</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Cmt</div>
+                            <div style="color: var(--text-gray); padding: 5px;">Paz</div>
+                            
+                            <!-- Days -->
+                            <div style="padding: 10px; background: rgba(0, 180, 216, 0.1); border-radius: 5px; color: var(--accent-blue); font-weight: bold;">5</div>
+                            <div style="padding: 10px; background: rgba(0, 180, 216, 0.1); border-radius: 5px; color: var(--accent-blue); font-weight: bold;">6</div>
+                            <div style="padding: 10px; background: rgba(0, 180, 216, 0.1); border-radius: 5px; color: var(--accent-blue); font-weight: bold;">7</div>
+                        </div>
+                        <p style="text-align: center; margin-top: 1rem; color: var(--text-gray);">
+                            <i class="fas fa-music"></i> 5-7 Haziran: Kaira & Dragonborn Turne
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                        <div class="logo-text">Iconic<span>Booking</span></div>
+                    </a>
+                    <p>Türkiye'nin önde gelen metal müzik booking ve menajerlik ajansı.</p>
+                    
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1DkcSFbNuv/" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/iconic_event_booking" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="groups.html">Gruplar</a></li>
+                        <li><a href="calendar.html" class="active">Konserler</a></li>
+                        <li><a href="management.html">Menajerlik</a></li>
+                        <li><a href="contact.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Bilet Partnerleri</h4>
+                    <ul>
+                        <li><a href="https://www.biletix.com" target="_blank">Biletix</a></li>
+                        <li><a href="https://www.bubilet.com.tr" target="_blank">BuBilet</a></li>
+                        <li><a href="https://www.passo.com.tr" target="_blank">Passo</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Ankara, Türkiye</li>
+                        <li><i class="fas fa-phone"></i> +90 530 237 63 07</li>
+                        <li><i class="fas fa-envelope"></i> info@iconictr.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Iconic Booking & Management Agency. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GLOBAL CONTACT BUTTONS -->
+    <div class="global-contact">
+        <a href="https://wa.me/905302376307" target="_blank" class="contact-button whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="tooltip">WhatsApp</span>
+        </a>
+        <a href="tel:+905302376307" class="contact-button phone">
+            <i class="fas fa-phone"></i>
+            <span class="tooltip">Ara</span>
+        </a>
+        <a href="mailto:info@iconictr.com" class="contact-button email">
+            <i class="fas fa-envelope"></i>
+            <span class="tooltip">E-posta</span>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Event Details Modal
+        function showEventDetails(eventId) {
+            const events = {
+                'eric': {
+                    title: 'Eric Huthence - Route Club Ankara',
+                    details: 'Dünyaca ünlü DJ Eric Huthence, Route Club Ankara\'da özel bir performans sergileyecek. Elektronik ve metalin buluştuğu bu özel gecede, Huthence\'in benzersiz soundunu deneyimleyin.',
+                    lineup: 'Eric Huthence (DJ Set)',
+                    time: '23:00 - 04:00',
+                    age: '18+',
+                    address: 'Route Club, Ankara'
+                },
+                'kaira-ankara': {
+                    title: 'Kaira & Dragonborn - Tosca Play Ankara',
+                    details: 'Atmospheric folk-pagan metal grubu Kaira ve epic medieval metal grubu Dragonborn, Ankara\'da birlikte sahne alıyor. Unutulmaz bir metal gecesi!',
+                    lineup: 'Kaira, Dragonborn',
+                    time: '21:00 - 01:00',
+                    age: '18+',
+                    address: 'Tosca Play, Ankara'
+                },
+                'kaira-antalya': {
+                    title: 'Kaira & Dragonborn - Holly Stone Antalya',
+                    details: 'Turne\'nin Antalya ayağında Kaira ve Dragonborn, Holly Stone sahnesinde. Akdeniz\'in sıcak atmosferinde metal rüzgarı esecek!',
+                    lineup: 'Kaira, Dragonborn',
+                    time: '20:00 - 00:00',
+                    age: '18+',
+                    address: 'Holly Stone, Antalya'
+                }
+            };
+            
+            const event = events[eventId];
+            if (!event) return;
+            
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                padding: 20px;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: var(--card-dark); padding: 2rem; border-radius: var(--border-radius); max-width: 500px; width: 100%; border: 1px solid var(--accent-blue); position: relative;">
+                    <button onclick="this.parentElement.parentElement.remove()" style="position: absolute; top: 10px; right: 10px; background: none; border: none; color: var(--text-light); font-size: 1.5rem; cursor: pointer;">×</button>
+                    <h3 style="color: var(--accent-gold); margin-bottom: 1rem;">${event.title}</h3>
+                    <p style="color: var(--text-gray-light); margin-bottom: 1rem;">${event.details}</p>
+                    <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <p><strong><i class="fas fa-users"></i> Line-up:</strong> ${event.lineup}</p>
+                        <p><strong><i class="fas fa-clock"></i> Saat:</strong> ${event.time}</p>
+                        <p><strong><i class="fas fa-user-check"></i> Yaş Sınırı:</strong> ${event.age}</p>
+                        <p><strong><i class="fas fa-map-marker-alt"></i> Adres:</strong> ${event.address}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: var(--accent-blue); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%;">Kapat</button>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+    </script>
+</body>
+</html>

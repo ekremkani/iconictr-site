@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayarlar | Iconic Booking Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="images/logos/iconic-logo.png" alt="Iconic Logo">
+                <h2>Iconic<span>Admin</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="manage_x7y9z.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="admin-groups.html"><i class="fas fa-users"></i> Grup Yönetimi</a></li>
+                    <li><a href="admin-events.html"><i class="fas fa-calendar-alt"></i> Etkinlik Yönetimi</a></li>
+                    <li><a href="admin-management.html"><i class="fas fa-handshake"></i> Menajerlik İçeriği</a></li>
+                    <li><a href="admin-settings.html" class="active"><i class="fas fa-cog"></i> Ayarlar</a></li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-globe"></i> Siteye Dön
+                </a>
+                <button id="logoutBtn" class="btn btn-danger btn-sm">
+                    <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="header-left">
+                    <h1><i class="fas fa-cog"></i> Site Ayarları</h1>
+                    <p>Genel site ayarlarını yönetin</p>
+                </div>
+                <div class="header-right">
+                    <button id="saveSettingsBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Ayarları Kaydet
+                    </button>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <!-- Genel Ayarlar -->
+                <div class="admin-form-container">
+                    <h2><i class="fas fa-sliders-h"></i> Genel Ayarlar</h2>
+                    
+                    <form id="settingsForm" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="siteName"><i class="fas fa-globe"></i> Site Adı *</label>
+                                <input type="text" id="siteName" value="Iconic Booking" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="siteTagline"><i class="fas fa-quote-left"></i> Site Sloganı</label>
+                                <input type="text" id="siteTagline" value="Türkiye'nin önde gelen metal müzik booking ve menajerlik ajansı">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactEmail"><i class="fas fa-envelope"></i> İletişim E-postası *</label>
+                                <input type="email" id="contactEmail" value="info@iconictr.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactPhone"><i class="fas fa-phone"></i> İletişim Telefonu *</label>
+                                <input type="tel" id="contactPhone" value="+90 530 237 63 07" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="siteAddress"><i class="fas fa-map-marker-alt"></i> Adres</label>
+                                <input type="text" id="siteAddress" value="Ankara, Türkiye">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="workingHours"><i class="fas fa-clock"></i> Çalışma Saatleri</label>
+                                <input type="text" id="workingHours" value="Hafta İçi: 09:00 - 18:00">
+                            </div>
+                        </div>
+                        
+                        <!-- Sosyal Medya -->
+                        <div class="form-group">
+                            <label><i class="fas fa-share-alt"></i> Sosyal Medya Hesapları</label>
+                            <div class="social-media-container">
+                                <div class="social-item">
+                                    <i class="fab fa-facebook-f"></i>
+                                    <input type="url" id="facebookUrl" value="https://www.facebook.com/share/1DkcSFbNuv/" placeholder="Facebook URL">
+                                </div>
+                                <div class="social-item">
+                                    <i class="fab fa-instagram"></i>
+                                    <input type="url" id="instagramUrl" value="https://www.instagram.com/iconic_event_booking" placeholder="Instagram URL">
+                                </div>
+                                <div class="social-item">
+                                    <i class="fab fa-twitter"></i>
+                                    <input type="url" id="twitterUrl" placeholder="Twitter URL">
+                                </div>
+                                <div class="social-item">
+                                    <i class="fab fa-youtube"></i>
+                                    <input type="url" id="youtubeUrl" placeholder="YouTube URL">
+                                </div>
+                                <div class="social-item">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <input type="url" id="whatsappUrl" value="https://wa.me/905302376307" placeholder="WhatsApp URL">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tema Ayarları -->
+                        <div class="form-group">
+                            <label><i class="fas fa-palette"></i> Tema Renkleri</label>
+                            <div class="color-picker-container">
+                                <div class="color-item">
+                                    <label for="primaryColor">Ana Renk</label>
+                                    <input type="color" id="primaryColor" value="#00b4d8">
+                                </div>
+                                <div class="color-item">
+                                    <label for="secondaryColor">İkincil Renk</label>
+                                    <input type="color" id="secondaryColor" value="#ffb347">
+                                </div>
+                                <div class="color-item">
+                                    <label for="accentColor">Vurgu Rengi</label>
+                                    <input type="color" id="accentColor" value="#9d4edd">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Site Logosu -->
+                        <div class="form-group">
+                            <label><i class="fas fa-image"></i> Site Logosu</label>
+                            <div class="file-upload" onclick="document.getElementById('siteLogoInput').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Logo yüklemek için tıklayın (PNG, JPG, max 2MB)</p>
+                                <input type="file" id="siteLogoInput" accept="image/*" style="display: none;">
+                            </div>
+                            <div id="siteLogoPreview" class="image-preview">
+                                <div class="preview-item">
+                                    <img src="images/logos/iconic-logo.png" alt="Site Logosu">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Favicon -->
+                        <div class="form-group">
+                            <label><i class="fas fa-star"></i> Favicon</label>
+                            <div class="file-upload" onclick="document.getElementById('faviconInput').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Favicon yüklemek için tıklayın (ICO, PNG, max 100KB)</p>
+                                <input type="file" id="faviconInput" accept="image/x-icon,image/png" style="display: none;">
+                            </div>
+                            <div id="faviconPreview" class="image-preview">
+                                <div class="preview-item">
+                                    <img src="images/logos/favicon.ico" alt="Favicon">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- SEO Ayarları -->
+                        <div class="form-group">
+                            <label for="metaDescription"><i class="fas fa-search"></i> Meta Açıklaması (SEO)</label>
+                            <textarea id="metaDescription" placeholder="Site için meta açıklaması">Iconic Booking - Türkiye'nin önde gelen metal müzik booking ve menajerlik ajansı. Konser organizasyonu, grup menajerliği ve etkinlik yönetimi hizmetleri.</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="metaKeywords"><i class="fas fa-tags"></i> Meta Anahtar Kelimeler (SEO)</label>
+                            <input type="text" id="metaKeywords" placeholder="Virgülle ayırın" value="metal müzik, konser, booking, menajerlik, etkinlik, Türkiye">
+                        </div>
+                        
+                        <!-- Gelişmiş Ayarlar -->
+                        <div class="form-group">
+                            <label><i class="fas fa-code"></i> Gelişmiş Ayarlar</label>
+                            <div class="advanced-settings">
+                                <div class="form-group">
+                                    <label for="customCSS">Özel CSS</label>
+                                    <textarea id="customCSS" placeholder="Özel CSS kuralları ekleyin" style="font-family: monospace; min-height: 150px;"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="customJS">Özel JavaScript</label>
+                                    <textarea id="customJS" placeholder="Özel JavaScript kodu ekleyin" style="font-family: monospace; min-height: 150px;"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Veritabanı Yönetimi -->
+                        <div class="form-group">
+                            <label><i class="fas fa-database"></i> Veritabanı Yönetimi</label>
+                            <div class="database-actions">
+                                <button type="button" id="backupBtn" class="btn btn-secondary">
+                                    <i class="fas fa-download"></i> Veritabanını Yedekle
+                                </button>
+                                <button type="button" id="restoreBtn" class="btn btn-secondary">
+                                    <i class="fas fa-upload"></i> Veritabanını Geri Yükle
+                                </button>
+                                <button type="button" id="resetBtn" class="btn btn-danger">
+                                    <i class="fas fa-trash"></i> Veritabanını Sıfırla
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Tüm Ayarları Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Form gönderimi
+        document.getElementById('settingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const settings = {
+                siteName: document.getElementById('siteName').value,
+                siteTagline: document.getElementById('siteTagline').value,
+                contactEmail: document.getElementById('contactEmail').value,
+                contactPhone: document.getElementById('contactPhone').value,
+                siteAddress: document.getElementById('siteAddress').value,
+                workingHours: document.getElementById('workingHours').value,
+                socialMedia: {
+                    facebook: document.getElementById('facebookUrl').value,
+                    instagram: document.getElementById('instagramUrl').value,
+                    twitter: document.getElementById('twitterUrl').value,
+                    youtube: document.getElementById('youtubeUrl').value,
+                    whatsapp: document.getElementById('whatsappUrl').value
+                },
+                colors: {
+                    primary: document.getElementById('primaryColor').value,
+                    secondary: document.getElementById('secondaryColor').value,
+                    accent: document.getElementById('accentColor').value
+                },
+                seo: {
+                    metaDescription: document.getElementById('metaDescription').value,
+                    metaKeywords: document.getElementById('metaKeywords').value
+                },
+                advanced: {
+                    customCSS: document.getElementById('customCSS').value,
+                    customJS: document.getElementById('customJS').value
+                }
+            };
+            
+            // Ayarları localStorage'a kaydet
+            localStorage.setItem('iconic_settings', JSON.stringify(settings));
+            
+            alert('Ayarlar başarıyla kaydedildi!');
+        });
+        
+        // Ayarları kaydet butonu
+        document.getElementById('saveSettingsBtn').addEventListener('click', function() {
+            document.getElementById('settingsForm').dispatchEvent(new Event('submit'));
+        });
+        
+        // Veritabanı yedekle
+        document.getElementById('backupBtn').addEventListener('click', function() {
+            const data = localStorage.getItem('iconic_booking_data');
+            if (data) {
+                const blob = new Blob([data], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `iconic-backup-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                alert('Veritabanı başarıyla yedeklendi!');
+            } else {
+                alert('Yedeklenecek veri bulunamadı!');
+            }
+        });
+        
+        // Veritabanını geri yükle
+        document.getElementById('restoreBtn').addEventListener('click', function() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        localStorage.setItem('iconic_booking_data', JSON.stringify(data));
+                        alert('Veritabanı başarıyla geri yüklendi! Sayfayı yenileyin.');
+                    } catch (error) {
+                        alert('Geçersiz veritabanı dosyası!');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        });
+        
+        // Veritabanını sıfırla
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (confirm('VERİTABANINI SIFIRLAMAK İSTEDİĞİNİZE EMİN MİSİNİZ?\n\nBu işlem TÜM verileri silecek ve geri alınamaz!\nSadece varsayılan veriler yüklenecek.')) {
+                // data.js'deki defaultData'yı kullanarak sıfırla
+                if (typeof database !== 'undefined') {
+                    const defaultData = database.getDefaultData();
+                    database.saveData(defaultData);
+                    alert('Veritabanı başarıyla sıfırlandı! Sayfayı yenileyin.');
+                } else {
+                    alert('Veritabanı sıfırlanamadı! Data.js yüklenemedi.');
+                }
+            }
+        });
+        
+        // Çıkış butonu
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Çıkış yapmak istediğinize emin misiniz?')) {
+                window.location.href = 'index.html';
+            }
+        });
+        
+        // Sayfa yüklendiğinde kaydedilmiş ayarları yükle
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedSettings = localStorage.getItem('iconic_settings');
+            if (savedSettings) {
+                const settings = JSON.parse(savedSettings);
+                
+                document.getElementById('siteName').value = settings.siteName || '';
+                document.getElementById('siteTagline').value = settings.siteTagline || '';
+                document.getElementById('contactEmail').value = settings.contactEmail || '';
+                document.getElementById('contactPhone').value = settings.contactPhone || '';
+                document.getElementById('siteAddress').value = settings.siteAddress || '';
+                document.getElementById('workingHours').value = settings.workingHours || '';
+                document.getElementById('facebookUrl').value = settings.socialMedia?.facebook || '';
+                document.getElementById('instagramUrl').value = settings.socialMedia?.instagram || '';
+                document.getElementById('twitterUrl').value = settings.socialMedia?.twitter || '';
+                document.getElementById('youtubeUrl').value = settings.socialMedia?.youtube || '';
+                document.getElementById('whatsappUrl').value = settings.socialMedia?.whatsapp || '';
+                document.getElementById('primaryColor').value = settings.colors?.primary || '#00b4d8';
+                document.getElementById('secondaryColor').value = settings.colors?.secondary || '#ffb347';
+                document.getElementById('accentColor').value = settings.colors?.accent || '#9d4edd';
+                document.getElementById('metaDescription').value = settings.seo?.metaDescription || '';
+                document.getElementById('metaKeywords').value = settings.seo?.metaKeywords || '';
+                document.getElementById('customCSS').value = settings.advanced?.customCSS || '';
+                document.getElementById('customJS').value = settings.advanced?.customJS || '';
+            }
+        });
+    </script>
+</body>
+</html>

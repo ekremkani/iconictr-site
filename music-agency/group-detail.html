@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grup Detay | Iconic Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                <div class="logo-text">Iconic<span>Booking</span></div>
+            </a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="groups.html">Gruplar</a></li>
+                <li><a href="calendar.html">Konserler</a></li>
+                <li><a href="management.html">Menajerlik</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li><a href="manage_x7y9z.html" class="btn-contact">Admin Panel</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- GROUP DETAIL HERO -->
+    <section class="group-detail-hero">
+        <div class="container">
+            <div class="group-detail-logo" id="groupLogoContainer">
+                <!-- Logo buraya JavaScript ile eklenecek -->
+            </div>
+            <h1 id="groupName">Grup Adı</h1>
+            <p id="groupGenre" style="color: var(--accent-gold); font-size: 1.2rem; margin-bottom: 1rem;"></p>
+            
+            <div class="group-meta">
+                <div class="group-meta-item">
+                    <i class="fas fa-calendar"></i> <span id="groupFounded">Kuruluş Yılı</span>
+                </div>
+                <div class="group-meta-item">
+                    <i class="fas fa-users"></i> <span id="groupMembers">Üye Sayısı</span>
+                </div>
+                <div class="group-meta-item">
+                    <i class="fas fa-map-marker-alt"></i> <span id="groupLocation">Lokasyon</span>
+                </div>
+                <div class="group-meta-item">
+                    <i class="fas fa-music"></i> <span id="groupType">Grup Türü</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GROUP DETAIL CONTENT -->
+    <section class="featured-groups">
+        <div class="container">
+            <div class="group-content">
+                <!-- LEFT COLUMN -->
+                <div>
+                    <h2 style="color: var(--text-light); margin-bottom: 1.5rem;">Hakkında</h2>
+                    <div id="groupDescription" style="color: var(--text-gray-light); line-height: 1.6; margin-bottom: 2rem;">
+                        Grup açıklaması buraya gelecek.
+                    </div>
+                    
+                    <h2 style="color: var(--text-light); margin-bottom: 1.5rem;">Diskografi</h2>
+                    <div id="groupDiscography">
+                        <!-- Diskografi buraya JavaScript ile eklenecek -->
+                    </div>
+                </div>
+                
+                <!-- RIGHT COLUMN -->
+                <div>
+                    <h2 style="color: var(--text-light); margin-bottom: 1.5rem;">Üyeler</h2>
+                    <div id="groupMembersList" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                        <!-- Üyeler buraya JavaScript ile eklenecek -->
+                    </div>
+                    
+                    <h2 style="color: var(--text-light); margin-bottom: 1.5rem;">Yaklaşan Konserler</h2>
+                    <div id="groupUpcomingConcerts">
+                        <!-- Konserler buraya JavaScript ile eklenecek -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ACTION BUTTONS -->
+            <div style="text-align: center; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--border-dark);">
+                <a href="contact.html" class="btn btn-primary" style="margin-right: 1rem;">
+                    <i class="fas fa-calendar-check"></i> Konser Booking
+                </a>
+                <a href="groups.html" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Tüm Gruplara Dön
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                        <div class="logo-text">Iconic<span>Booking</span></div>
+                    </a>
+                    <p>Türkiye'nin önde gelen metal müzik booking ve menajerlik ajansı.</p>
+                    
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1DkcSFbNuv/" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/iconic_event_booking" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="groups.html">Gruplar</a></li>
+                        <li><a href="calendar.html">Konserler</a></li>
+                        <li><a href="management.html">Menajerlik</a></li>
+                        <li><a href="contact.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Ankara, Türkiye</li>
+                        <li><i class="fas fa-phone"></i> +90 530 237 63 07</li>
+                        <li><i class="fas fa-envelope"></i> info@iconictr.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Iconic Booking & Management Agency. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GLOBAL CONTACT BUTTONS -->
+    <div class="global-contact">
+        <a href="https://wa.me/905302376307" target="_blank" class="contact-button whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="tooltip">WhatsApp</span>
+        </a>
+        <a href="tel:+905302376307" class="contact-button phone">
+            <i class="fas fa-phone"></i>
+            <span class="tooltip">Ara</span>
+        </a>
+        <a href="mailto:info@iconictr.com" class="contact-button email">
+            <i class="fas fa-envelope"></i>
+            <span class="tooltip">E-posta</span>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Group Data
+        const groups = {
+            'dragonborn': {
+                name: 'Dragonborn',
+                genre: 'Epic Medieval Metal',
+                founded: '2024',
+                members: '6 Üye',
+                location: 'Türkiye',
+                type: 'Ana Grup',
+                logo: 'images/logos/dragonborn.png',
+                image: 'images/groups/dragonborn.jpeg',
+                description: '1995\'ten bu yana Epic Metal\'in ateşini taşıyan Ekrem Kani, Nisan 2024\'te Dragonborn\'u bir savaş çağrısı gibi yeniden yükseltti. Çelik gibi riffler, savaş davulu gibi ritimler ve destan kokan atmosferle eski dünyanın onurunu bugünün gücüyle birleştiriyor. Dragonborn, Türkiye\'nin en iddialı epic metal projelerinden biri olarak yeni nesil metal dinleyicilerine hitap ediyor.',
+                discography: [
+                    { title: 'Execution', year: '2025', type: 'Single' },
+                    { title: 'Revenge Of Pagan Storms', year: '2025', type: 'Single' }
+                ],
+                membersList: [
+                    { name: 'Ekrem Kani', role: 'Vokal/Gitar', image: 'images/members/ekrem.jpg' },
+                    { name: 'Cihan Engin', role: 'Lead Gitar', image: 'images/members/cihan.jpg' },
+                    { name: 'Yudum Sürmeli', role: 'Bas Gitar', image: 'images/members/yudum.jpg' },
+                    { name: 'Çağrı Mustafa Yalçın', role: 'Davul', image: 'images/members/cagri.jpg' },
+                    { name: 'Berrak Saka', role: 'Female Vocal', image: 'images/members/berrak.jpg' },
+                ],
+                upcomingConcerts: [
+                    { date: '10 Mayıs 2025', venue: 'If Performance Hall, İstanbul', with: 'Sirenia' },
+                    { date: '5 Haziran 2025', venue: 'Roxy Club, İstanbul', with: 'Kaira, Yaşru' },
+                    { date: '6 Haziran 2025', venue: 'Tosca Play, Ankara', with: 'Kaira' },
+                    { date: '7 Haziran 2025', venue: 'Holly Stone, Antalya', with: 'Kaira' }
+                ]
+            },
+            'kaira': {
+                name: 'Kaira',
+                genre: 'Atmospheric Folk-Pagan Metal',
+                founded: '2021',
+                members: '4 Üye',
+                location: 'International',
+                type: 'Uluslararası Grup',
+                logo: 'images/logos/kaira.png',
+                image: 'images/groups/kaira.jpg',
+                description: 'Kadın vokalli atmosferik folk-pagan metal grubu Kaira, Slav kültür mirasından ilham alıyor. Halkının efsanelerini ve söylencelerini yücelten grup, melodik kadın vokalleri, bazen growl\'a dönüşen sert riffleri ve karanlık atmosferiyle dikkat çekiyor. Kaira, geleneksel enstrümanları modern metal sound\'uyla birleştirerek benzersiz bir dinleyici deneyimi sunuyor.',
+                discography: [
+                    { title: 'Воля рока', year: '2006', type: 'Full-length' },
+                    { title: 'Колесо Фортуны', year: '2006', type: 'Full-length' },
+                    { title: 'Хищница', year: '2008', type: 'Full-length' },
+                    { title: 'Дитя огня', year: '2009', type: 'Full-length' },
+                    { title: 'Huntress', year: '2009', type: 'Full-length' },
+                    { title: 'Late Stone Age', year: '2010', type: 'Full-length' },
+                    { title: 'Not for Angels', year: '2013', type: 'Full-length' },
+                    { title: 'Roots of Veles', year: '2015', type: 'Full-length' },
+                    { title: 'Время тёмных', year: '2021', type: 'Full-length' }
+                ],
+                membersList: [
+                    { name: 'Anna Volkova', role: 'Vokal', image: 'images/members/anna.jpg' },
+                    { name: 'Pavel Drozdov', role: 'Gitar', image: 'images/members/pavel.jpg' },
+                    { name: 'Vitaliy Oleynik', role: 'Bas', image: 'images/members/vitaliy.jpg' },
+                    { name: 'Dzmitry Halahanau', role: 'Davul', image: 'images/members/dzmitry.jpg' }
+                ],
+                upcomingConcerts: [
+                    { date: '5 Haziran 2025', venue: 'Roxy Club, İstanbul', with: 'Yaşru, Dragonborn' },
+                    { date: '6 Haziran 2025', venue: 'Tosca Play, Ankara', with: 'Dragonborn' },
+                    { date: '7 Haziran 2025', venue: 'Holly Stone, Antalya', with: 'Dragonborn' }
+                ]
+            },
+            'yasru': {
+                name: 'Yaşru',
+                genre: 'Folk/Doom Metal',
+                founded: '2018',
+                members: '5 Üye',
+                location: 'Türkiye',
+                type: 'Konuk Grup',
+                logo: 'images/logos/yasru.png',
+                image: 'images/groups/yasru.jpg',
+                description: 'Yaşru, Türk kökenli bir folk-metal ve doom-metal grubudur. Eski Türkçede "gizem" anlamına gelen ismiyle, Türk mitolojisinden ve Orta Asya Türk tarihinden esinlenen şarkılarıyla geleneksel enstrümanları modern metal sound\'uyla birleştiriyor.',
+                discography: [
+                    { title: 'Sonsuz Bozkır', year: '2019', type: 'EP' },
+                    { title: 'Ataların Ruhu', year: '2021', type: 'Full-length' },
+                    { title: 'Göktanrı', year: '2023', type: 'Single' }
+                ],
+                membersList: [
+                    { name: 'Alper Taş', role: 'Vokal/Gitar', image: 'images/members/alper.jpg' },
+                    { name: 'Can Yılmaz', role: 'Bas', image: 'images/members/can.jpg' },
+                    { name: 'Emre Kaya', role: 'Davul', image: 'images/members/emre.jpg' },
+                    { name: 'Deniz Arslan', role: 'Klavye', image: 'images/members/deniz.jpg' },
+                    { name: 'Mert Öztürk', role: 'Geleneksel Enstrümanlar', image: 'images/members/mert.jpg' }
+                ],
+                upcomingConcerts: [
+                    { date: '5 Haziran 2025', venue: 'Roxy Club, İstanbul', with: 'Kaira, Dragonborn' }
+                ]
+            },
+            'sirenia': {
+                name: 'Sirenia',
+                genre: 'Gothic Metal',
+                founded: '2001',
+                members: 'Norveç',
+                location: 'Norway',
+                type: 'Uluslararası Grup',
+                logo: 'images/logos/sirenia.png',
+                image: 'images/groups/Sirenia.jpg',
+                description: 'Norveçli gothic metal grubu Sirenia, Morten Veland tarafından 2001\'de kuruldu. Melodik enstrümantasyon, synthesizerlar, kadın vokalleri, erkek death vokalleri ve kemanlar kullanarak insan varoluşu, duygular ve zihinsel durumlarla ilgili lirikler sunuyor.',
+                discography: [
+                    { title: 'At Sixes and Sevens', year: '2002', type: 'Full-length' },
+                    { title: 'An Elixir for Existence', year: '2004', type: 'Full-length' },
+                    { title: 'Nine Destinies and a Downfall', year: '2007', type: 'Full-length' },
+                    { title: 'The 13th Floor', year: '2009', type: 'Full-length' },
+                    { title: 'The Enigma of Life', year: '2011', type: 'Full-length' },
+                    { title: 'Perils of the Deep Blue', year: '2013', type: 'Full-length' },
+                    { title: 'The Seventh Life Path', year: '2015', type: 'Full-length' },
+                    { title: 'Arcane Astral Aeons', year: '2018', type: 'Full-length' },
+                    { title: 'Riddles, Ruins & Revelations', year: '2021', type: 'Full-length' }
+                ],
+                membersList: [
+                    { name: 'Morten Veland', role: 'Vokal/Gitar/Bas', image: 'images/members/morten.jpg' },
+                    { name: 'Emmanuelle Zoldan', role: 'Female Vocal', image: 'images/members/emmanuelle.jpg' },
+                    { name: 'Nils Courbaron', role: 'Gitar', image: 'images/members/nils.jpg' },
+                    { name: 'Michael Brush', role: 'Davul', image: 'images/members/michael.jpg' }
+                ],
+                upcomingConcerts: [
+                    { date: '10 Mayıs 2025', venue: 'If Performance Hall, İstanbul', with: 'Dragonborn' }
+                ]
+            },
+            'eric': {
+                name: 'Eric Huthence',
+                genre: 'Electronic/Metal Fusion',
+                founded: '2015',
+                members: 'Solo Artist',
+                location: 'International',
+                type: 'International DJ',
+                logo: 'images/logos/eric-huthence.png',
+                image: 'images/groups/erichuthence.jpeg',
+                description: 'Dünyaca ünlü DJ ve prodüktör Eric Huthence, elektronik müzik ve metalin sınırlarını zorlayan benzersiz bir sound yaratıyor. Performanslarında klasik metal riff\'lerini elektronik elementlerle birleştirerek dinleyicilere unutulmaz bir deneyim sunuyor.',
+                discography: [
+                    { title: 'Digital Revolution', year: '2016', type: 'EP' },
+                    { title: 'Metal Electronics', year: '2018', type: 'Full-length' },
+                    { title: 'Fusion of Worlds', year: '2020', type: 'Full-length' },
+                    { title: 'Neon Dreams', year: '2022', type: 'Single' },
+                    { title: 'Circuit Breaker', year: '2024', type: 'EP' }
+                ],
+                membersList: [
+                    { name: 'Eric Huthence', role: 'DJ/Prodüktör', image: 'images/members/eric.jpg' }
+                ],
+                upcomingConcerts: [
+                    { date: '11 Nisan 2026', venue: 'Route Club, Ankara', with: 'Solo Performance' }
+                ]
+            }
+        };
+        
+        // Get group from URL parameter
+        function getGroupFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('group') || 'dragonborn';
+        }
+        
+        // Load Group Data
+        function loadGroupData() {
+            const groupId = getGroupFromURL();
+            const group = groups[groupId];
+            
+            if (!group) {
+                window.location.href = 'groups.html';
+                return;
+            }
+            
+            // Update page title
+            document.title = `${group.name} | Iconic Booking`;
+            
+            // Update hero section
+            document.getElementById('groupName').textContent = group.name;
+            document.getElementById('groupGenre').textContent = group.genre;
+            document.getElementById('groupFounded').textContent = `Kuruluş: ${group.founded}`;
+            document.getElementById('groupMembers').textContent = group.members;
+            document.getElementById('groupLocation').textContent = group.location;
+            document.getElementById('groupType').textContent = group.type;
+            document.getElementById('groupDescription').textContent = group.description;
+            
+            // Update logo
+            const logoContainer = document.getElementById('groupLogoContainer');
+            logoContainer.innerHTML = `<img src="${group.logo}" alt="${group.name}" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%;">`;
+            
+            // Update discography
+            const discographyContainer = document.getElementById('groupDiscography');
+            discographyContainer.innerHTML = '';
+            group.discography.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'discography-item';
+                div.innerHTML = `
+                    <h4 style="color: var(--text-light); margin-bottom: 0.5rem;">${item.title} (${item.year})</h4>
+                    <p style="color: var(--text-gray);">${item.type}</p>
+                `;
+                discographyContainer.appendChild(div);
+            });
+            
+            // Update members
+            const membersContainer = document.getElementById('groupMembersList');
+            membersContainer.innerHTML = '';
+            group.membersList.forEach(member => {
+                const div = document.createElement('div');
+                div.className = 'member-card';
+                div.innerHTML = `
+                    <div class="member-img">
+                        ${member.image ? `<img src="${member.image}" alt="${member.name}">` : `<i class="fas fa-user"></i>`}
+                    </div>
+                    <h4 style="color: var(--text-light); margin-bottom: 0.5rem;">${member.name}</h4>
+                    <p style="color: var(--text-gray);">${member.role}</p>
+                `;
+                membersContainer.appendChild(div);
+            });
+            
+            // Update upcoming concerts
+            const concertsContainer = document.getElementById('groupUpcomingConcerts');
+            concertsContainer.innerHTML = '';
+            
+            if (group.upcomingConcerts.length === 0) {
+                concertsContainer.innerHTML = '<p style="color: var(--text-gray); text-align: center;">Henüz yaklaşan konser planlanmamıştır.</p>';
+            } else {
+                group.upcomingConcerts.forEach(concert => {
+                    const div = document.createElement('div');
+                    div.className = 'concert-item';
+                    div.style.marginBottom = '1rem';
+                    div.innerHTML = `
+                        <div style="padding: 1rem;">
+                            <h4 style="color: var(--text-light); margin-bottom: 0.5rem;">${concert.date}</h4>
+                            <p style="color: var(--text-gray); margin-bottom: 0.5rem;">
+                                <i class="fas fa-map-marker-alt"></i> ${concert.venue}
+                            </p>
+                            ${concert.with ? `<p style="color: var(--text-gray);"><i class="fas fa-users"></i> ${concert.with}</p>` : ''}
+                        </div>
+                    `;
+                    concertsContainer.appendChild(div);
+                });
+            }
+        }
+        
+        // Load group data on page load
+        document.addEventListener('DOMContentLoaded', loadGroupData);
+    </script>
+</body>
+</html>

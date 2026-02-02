@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tüm Gruplar | Iconic Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                <div class="logo-text">Iconic<span>Booking</span></div>
+            </a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="groups.html" class="active">Gruplar</a></li>
+                <li><a href="calendar.html">Konserler</a></li>
+                <li><a href="management.html">Menajerlik</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li><a href="manage_x7y9z.html" class="btn-contact">Admin Panel</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Tüm Gruplarımız</h1>
+            <p>Iconic Booking bünyesindeki profesyonel müzik grupları ve sanatçılar. Türkiye'nin ve dünyanın en iyi metal performansları.</p>
+        </div>
+    </section>
+
+    <!-- ALL GROUPS - LOGO VIEW -->
+    <section class="featured-groups">
+        <div class="container">
+            <div class="groups-grid">
+                <!-- Dragonborn Card -->
+                <div class="group-card-logo">
+                    <div class="group-logo-container">
+                        <img src="images/logos/dragonborn.png" alt="Dragonborn" class="group-logo-img">
+                    </div>
+                    <h3>Dragonborn</h3>
+                    <p><i class="fas fa-music"></i> Epic Medieval Metal</p>
+                    <div class="group-tags">
+                        <span class="group-tag">Ana Grup</span>
+                        <span class="group-tag">Türkiye</span>
+                    </div>
+                    <a href="group-detail.html?group=dragonborn" class="btn btn-outline">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Kaira Card -->
+                <div class="group-card-logo">
+                    <div class="group-logo-container">
+                        <img src="images/logos/kaira.png" alt="Kaira" class="group-logo-img">
+                    </div>
+                    <h3>Kaira</h3>
+                    <p><i class="fas fa-music"></i> Atmospheric Folk-Pagan Metal</p>
+                    <div class="group-tags">
+                        <span class="group-tag">Uluslararası</span>
+                        <span class="group-tag">Kadın Vokal</span>
+                    </div>
+                    <a href="group-detail.html?group=kaira" class="btn btn-outline">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Yaşru Card -->
+                <div class="group-card-logo">
+                    <div class="group-logo-container">
+                        <img src="images/logos/yasru.png" alt="Yaşru" class="group-logo-img">
+                    </div>
+                    <h3>Yaşru</h3>
+                    <p><i class="fas fa-music"></i> Folk/Doom Metal</p>
+                    <div class="group-tags">
+                        <span class="group-tag">Partner Grup</span>
+                        <span class="group-tag">Türk Mitolojisi</span>
+                    </div>
+                    <a href="group-detail.html?group=yasru" class="btn btn-outline">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Sirenia Card -->
+                <div class="group-card-logo">
+                    <div class="group-logo-container">
+                        <img src="images/logos/sirenia.png" alt="Sirenia" class="group-logo-img">
+                    </div>
+                    <h3>Sirenia</h3>
+                    <p><i class="fas fa-music"></i> Gothic Metal</p>
+                    <div class="group-tags">
+                        <span class="group-tag">Uluslararası</span>
+                        <span class="group-tag">Norveç</span>
+                    </div>
+                    <a href="group-detail.html?group=sirenia" class="btn btn-outline">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Eric Huthence Card -->
+                <div class="group-card-logo">
+                    <div class="group-logo-container">
+                        <img src="images/logos/eric-huthence.png" alt="Eric Huthence" class="group-logo-img">
+                    </div>
+                    <h3>Eric Huthence</h3>
+                    <p><i class="fas fa-music"></i> Electronic/Metal Fusion</p>
+                    <div class="group-tags">
+                        <span class="group-tag">International DJ</span>
+                        <span class="group-tag">Solo Artist</span>
+                    </div>
+                    <a href="group-detail.html?group=eric" class="btn btn-outline">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- FILTER SECTION -->
+            <div class="filter-section" style="margin-top: 3rem; padding: 2rem; background: var(--card-dark); border-radius: var(--border-radius);">
+                <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-light);">Grup Filtreleme</h3>
+                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" style="padding: 8px 16px;" onclick="filterGroups('all')">Tümü</button>
+                    <button class="btn btn-outline" style="padding: 8px 16px;" onclick="filterGroups('ana')">Ana Gruplar</button>
+                    <button class="btn btn-outline" style="padding: 8px 16px;" onclick="filterGroups('uluslararasi')">Uluslararası</button>
+                    <button class="btn btn-outline" style="padding: 8px 16px;" onclick="filterGroups('partner')">Partner Gruplar</button>
+                    <button class="btn btn-outline" style="padding: 8px 16px;" onclick="filterGroups('dj')">DJ/Prodüktör</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logos/iconic-logo.png" alt="Iconic Logo" class="logo-img">
+                        <div class="logo-text">Iconic<span>Booking</span></div>
+                    </a>
+                    <p>Türkiye'nin önde gelen metal müzik booking ve menajerlik ajansı.</p>
+                    
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1DkcSFbNuv/" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/iconic_event_booking" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="groups.html" class="active">Gruplar</a></li>
+                        <li><a href="calendar.html">Konserler</a></li>
+                        <li><a href="management.html">Menajerlik</a></li>
+                        <li><a href="contact.html">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Ankara, Türkiye</li>
+                        <li><i class="fas fa-phone"></i> +90 530 237 63 07</li>
+                        <li><i class="fas fa-envelope"></i> info@iconictr.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Iconic Booking & Management Agency. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GLOBAL CONTACT BUTTONS -->
+    <div class="global-contact">
+        <a href="https://wa.me/905302376307" target="_blank" class="contact-button whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="tooltip">WhatsApp</span>
+        </a>
+        <a href="tel:+905302376307" class="contact-button phone">
+            <i class="fas fa-phone"></i>
+            <span class="tooltip">Ara</span>
+        </a>
+        <a href="mailto:info@iconictr.com" class="contact-button email">
+            <i class="fas fa-envelope"></i>
+            <span class="tooltip">E-posta</span>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Group Filtering Function
+        function filterGroups(category) {
+            const groups = document.querySelectorAll('.group-card-logo');
+            const buttons = document.querySelectorAll('.filter-section .btn');
+            
+            // Update button styles
+            buttons.forEach(btn => {
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-outline');
+            });
+            
+            // Highlight active button
+            event.target.classList.remove('btn-outline');
+            event.target.classList.add('btn-primary');
+            
+            // Filter groups
+            groups.forEach(group => {
+                const tags = Array.from(group.querySelectorAll('.group-tag')).map(tag => tag.textContent.toLowerCase());
+                
+                if (category === 'all') {
+                    group.style.display = 'block';
+                } else if (category === 'ana' && tags.some(tag => tag.includes('ana grup'))) {
+                    group.style.display = 'block';
+                } else if (category === 'uluslararasi' && tags.some(tag => tag.includes('uluslararası') || tag.includes('international'))) {
+                    group.style.display = 'block';
+                } else if (category === 'partner' && tags.some(tag => tag.includes('partner'))) {
+                    group.style.display = 'block';
+                } else if (category === 'dj' && tags.some(tag => tag.includes('dj'))) {
+                    group.style.display = 'block';
+                } else {
+                    group.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
